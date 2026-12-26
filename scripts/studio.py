@@ -70,21 +70,45 @@ def load_tokens(path: Path | None = None) -> dict:
         return json.load(fh)
 
 
+def verify_grayscale(tokens: dict) -> None:
+    for name, theme in tokens["themes"].items():
+        for role, color in theme.items():
+            red, green, blue = hex_rgb(color)
+            if red != green or green != blue:
+                raise ValueError(f"{name}/{role} must be grayscale: {color}")
+
+
+def composite(overlay: str, background: str) -> str:
+    channels = hex_rgb(overlay)
+    if len(overlay) != 9:
+        raise ValueError(f"contrast overlay must use RRGGBBAA: {overlay}")
+    alpha = int(overlay[-2:], 16) / 255
+    blended = (round(255 * (top * alpha + base * (1 - alpha)))
+               for top, base in zip(channels, hex_rgb(background)))
+    return "#" + "".join(f"{channel:02X}" for channel in blended)
+
+
 def contrast_rows(tokens: dict) -> list[tuple[str, str, str, str, float, float]]:
     rows = []
     for theme_name, theme in tokens["themes"].items():
         for group in tokens.get("contrast", {}).values():
+            overlay = group.get("overlay")
             for fg in group["fg"]:
                 for bg in group["bg"]:
                     foreground, background = theme[fg], theme[bg]
                     if len(foreground) != 7 or len(background) != 7:
                         raise ValueError(f"contrast pair {theme_name}/{fg}/{bg} must use opaque hex colours")
-                    rows.append((theme_name, fg, bg, f"{foreground} on {background}", ratio(foreground, background), group["min"]))
+                    if overlay:
+                        background = composite(theme[overlay], background)
+                    surface = f"{overlay} over {bg}" if overlay else bg
+                    rows.append((theme_name, fg, surface, f"{foreground} on {background}", ratio(foreground, background), group["min"]))
     return rows
 
 
 def cmd_contrast(args) -> int:
     tokens = load_tokens(Path(args.tokens) if args.tokens else None)
+    if tokens.get("palette") == "grayscale":
+        verify_grayscale(tokens)
     failures = 0
     out(f"{'theme':6} {'foreground':15} {'background':14} {'pair':22} {'ratio':>6}  min")
     for theme, fg, bg, pair, value, minimum in contrast_rows(tokens):
@@ -419,6 +443,8 @@ def build_tokens(tokens: dict) -> dict[str, str]:
 
 def cmd_tokens(args) -> int:
     tokens = load_tokens(Path(args.tokens) if args.tokens else None)
+    if tokens.get("palette") == "grayscale":
+        verify_grayscale(tokens)
     target = Path(args.out) if args.out else DIST
     formats = dict(zip(("css", "tailwind", "dart", "kotlin", "swift", "dtcg"), GENERATORS))
     selected = {part.strip() for part in args.format.split(",")} if args.format else formats.keys()
@@ -689,8 +715,10 @@ def cmd_check(args) -> int:
                 data = json.loads(path.read_text(encoding="utf-8"))
                 version = data.get("version") or data.get("baseline", {}).get("version") if isinstance(data, dict) else None
                 current = load_tokens()["version"]
-                if version and version.split(".")[0] != current.split(".")[0]:
+                if version and version != current:
                     notes.append(f"{candidate} is v{version}; skill is v{current}. See references/workflows.md#upgrade.")
+                if data.get("palette") == "grayscale":
+                    verify_grayscale(data)
                 if "themes" in data:
                     failing = [r for r in contrast_rows(data) if r[4] < r[5]] if "contrast" in data else []
                     for theme, fg, bg, pair, value, minimum in failing:
@@ -774,15 +802,12 @@ def cmd_doctor(args) -> int:
                 problems.append(f"{md.relative_to(ROOT)}: broken link {target}")
 
     tokens = load_tokens()
+    if tokens.get("palette") != "grayscale":
+        problems.append("the ZORA baseline must declare a grayscale palette")
+    verify_grayscale(tokens)
     light, dark = tokens["themes"]["light"], tokens["themes"]["dark"]
     if set(light) != set(dark):
         problems.append(f"themes differ in roles: {sorted(set(light) ^ set(dark))}")
-    for theme in (light, dark):
-        for k, v in theme.items():
-            try:
-                hex_rgb(v)
-            except ValueError:
-                problems.append(f"token {k} is not a hex colour: {v}")
     for theme, fg, bg, pair, value, minimum in contrast_rows(tokens):
         if value < minimum:
             problems.append(f"contrast {theme} {fg}/{bg} {pair} = {value:.2f} < {minimum}")

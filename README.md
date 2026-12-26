@@ -1,43 +1,103 @@
 # ZORA Design Skill
 
-A portable design-system skill for designing, implementing, and reviewing web, mobile, and desktop UI. ZORA pairs Manrope and Inter with semantic light and dark themes, adaptive density, and purposeful motion. Projects keep their own brand and platform conventions through documented overrides.
+ZORA is a black-and-white design system and an agent skill for building, modernizing, and reviewing web, mobile, and desktop interfaces. It ships with a semantic token source, platform exports, a project starter kit, and workflows for implementation and QA. The skill ID is `zora-studio`.
 
-![ARIA desktop home with library sections and a persistent player](docs/images/aria-desktop-dark.webp)
+[Get started](#get-started) · [Give your agent a task](#give-your-agent-a-task) · [Design system](references/design-system.md) · [Design gallery](gallery/README.md)
+
+![ARIA settings with paper-on-ink toggles, labeled rows, and fine dividers](docs/images/aria-settings-dark.webp)
+
+ARIA's settings show ZORA's preferred hierarchy through typography, spacing, dividers, and the position of a toggle. MoMoney informs the way ZORA handles aligned figures, trading actions, and interactive charts. The [gallery](gallery/README.md) includes ARIA in both appearances and explains how each project informed the system.
+
+## The ZORA mindset
+
+- **Build hierarchy with tone and structure.** Use black, white, and equal-channel grays for the interface. Use spacing, surface levels, and typography to guide attention. Manrope is the default for headings and Inter for body text, controls, and data.
+- **Make meaning visible.** Give success, errors, warnings, and selection recognizable wording and glyphs. Use signed values, labeled series, and filled or hollow marks in charts. Keep product photography and cover art within their own content areas.
+- **Start with the workflow.** Identify the primary action, recovery paths, and existing behavior. Map roles into the project's theme and reuse its controls. Choose touch or pointer density to suit the interface and use motion to clarify changes.
+- **Review the rendered result.** Check both themes, representative widths, and the input methods people use. Test focus, scaling, reduced motion, and real state transitions. Record what was checked and where verification is incomplete.
 
 ## Get started
 
-Use Python 3.10 or later. From this folder, run:
+You need Python 3.10 or later. The CLI uses the standard library. The examples use a sibling project named `my-app`. Use the path to your own project folder.
+
+### 1. Install the skill
+
+Clone this repository and run the installer from the ZORA folder:
 
 ```sh
-python scripts/studio.py install /path/to/project --dry-run
-python scripts/studio.py install /path/to/project
-python scripts/studio.py init /path/to/project --dry-run
+git clone https://github.com/WorkWithAfridi/ZORA-Studio.git
+cd ZORA-Studio
+python scripts/studio.py install "../my-app" --dry-run
+python scripts/studio.py install "../my-app"
 ```
 
-Install defaults to Codex and Claude Code. Add `--agents all` for the full set of project adapters. Run init without `--dry-run` when you want the project starter files. The [setup guide](references/setup.md) covers each agent, offline installation, and token generation.
+The default install adds project entries for Codex and Claude Code. Pass `--agents all` for the complete set of project adapters, including Cursor, Copilot, Gemini CLI, Windsurf, and Cline. For a user-wide Codex and Claude Code install, use `python scripts/studio.py install --global`. The [setup guide](references/setup.md) lists the discovery paths and options for each client.
 
-Ask your agent:
+For an offline setup, download [`install-zora-studio.py`](install-zora-studio.py) and run `python install-zora-studio.py "/path/to/my-app"`. It takes the same install options.
 
-> Follow .agents/skills/zora-studio/SKILL.md. Redesign the settings screen using our documented theme and existing controls. Preserve navigation and settings behavior. Verify both themes, keyboard focus, and narrow layout. Report what you checked.
+### 2. Choose a starting point
 
-This prompt also works in tools with file access and no skill discovery. Codex can invoke the skill with `$zora-studio`. Claude Code can use the installed `zora-studio` skill.
-
-## Use the system
-
-| Resource | Use |
+| Your project | What to do next |
 | --- | --- |
-| [Skill entry point](SKILL.md) | Instructions for agents working on ZORA UI |
-| [Design system](references/design-system.md) | Typography, surfaces, components, density and motion |
-| [Token source](tokens/tokens.json) | Baseline values and declared contrast pairs |
-| [Platform mappings](references/platforms.md) | Integration for web, Tailwind v4, Flutter, Compose, SwiftUI and token-consuming tools |
-| [Agent workflows](references/workflows.md) | Design, implementation, review, upgrade and handoff |
-| [QA checklist](references/qa.md) | Rendered checks for accessibility, themes, states and regressions |
-| [Design gallery](gallery/README.md) | Seven captures from ARIA, WorkWith-Afridi and PixiePicks |
-| [Offline installer](install-zora-studio.py) | Single-file distribution with the same install options |
+| New project adopting ZORA | Preview and apply the starter kit. Fill in the product design doc and connect the platform tokens. |
+| Existing project with its own theme | Start with the skill installation. Ask the agent to map the existing theme and components before changing the UI. Use the starter kit for missing documents where it fits. |
+| Existing ZORA or Afridi Studio project | Follow the [upgrade workflow](references/workflows.md#upgrade) to update the token source, generated output, and agent paths together. |
+
+To add the starter kit, run these commands from the ZORA source folder:
+
+```sh
+python scripts/studio.py init "../my-app" --dry-run
+python scripts/studio.py init "../my-app"
+```
+
+The kit includes project agent instructions, a design document and local token source under `docs/design/`, a screen specification template, and decision and status logs under `docs/agents/`. It also supplies project skills for design, engineering, and QA.
+
+Install and init preserve differing files and report conflicts. Use `--stage-conflicts` to get incoming `.studio-new` copies for a manual merge. Once conflicts are resolved, rerun the command.
+
+### 3. Connect the tokens to your app
+
+Run these commands **from the target project root** after installing the skill and creating the local token source:
+
+```sh
+python .agents/skills/zora-studio/scripts/studio.py contrast --tokens docs/design/tokens.json
+python .agents/skills/zora-studio/scripts/studio.py tokens --tokens docs/design/tokens.json --out src/theme --format css
+```
+
+This example writes `src/theme/studio.css`. Import it once in the app's shared stylesheet and use semantic roles like `--color-canvas`, `--color-text`, and `--color-focus` in shared components. For another stack, choose `tailwind`, `dart`, `kotlin`, `swift`, or `dtcg` and use the destination described in the [platform mappings](references/platforms.md).
+
+Make changes in the project's canonical token source, then regenerate the artifacts. Keep `"palette": "grayscale"` in a ZORA token source so the CLI checks that every theme role stays grayscale.
+
+## Give your agent a task
+
+In Codex, invoke `$zora-studio`. In Claude Code, ask the agent to use the installed `zora-studio` skill. For any agent with file access, give it the [skill entry point](SKILL.md) explicitly. In an installed project, use this prompt:
+
+> Read `.agents/skills/zora-studio/SKILL.md` and follow its implementation workflow. Update the settings screen to use our existing theme adapter and shared controls. Apply the ZORA palette, preserve all routes and setting behavior, and verify loading, errors, keyboard focus, and narrow layouts in both themes. Report the checks you ran and what still needs verification.
+
+For a design brief, provide the screen's audience, primary action, supported platforms, and required states. For a review, name the screen or flow and ask for findings with reproduction steps and evidence. The [agent workflows](references/workflows.md) and [screen spec template](assets/project-kit/docs/design/SCREEN_SPEC_TEMPLATE.md) cover both.
+
+## Check the result
+
+From the installed project root, run the advisory audit:
+
+```sh
+python .agents/skills/zora-studio/scripts/studio.py check .
+```
+
+The audit looks for missing design docs, token drift, and likely raw color literals. Use `--strict` once the repository is ready to run that audit in CI. The [QA checklist](references/qa.md) covers the rendered checks, including actual contrast over artwork, text scaling, selection cues, and keyboard, touch, or remote navigation.
+
+## Repository guide
+
+| Resource | What it contains |
+| --- | --- |
+| [Skill entry point](SKILL.md) | Instructions and reference routing for agents |
+| [Design system](references/design-system.md) | Palette roles, type, geometry, component states, density, and motion |
+| [Token source](tokens/tokens.json) and [exports](tokens/dist/) | Canonical values, contrast rules, and generated platform representations |
+| [Setup](references/setup.md) and [platform mappings](references/platforms.md) | Install options, discovery paths, and theme integration |
+| [Agent workflows](references/workflows.md) and [QA](references/qa.md) | Design, implementation, review, migration, and handoff |
+| [Design gallery](gallery/README.md) | ARIA captures, MoMoney references, and earlier product adaptations |
 
 ## Maintain the package
 
-Update the baseline source and relevant references together. Run:
+Update the baseline token source and affected guides together. From this repository root, regenerate the exports and offline installer, then validate the package and smoke-test installation:
 
 ```sh
 python scripts/studio.py tokens
@@ -46,4 +106,4 @@ python scripts/studio.py doctor
 python scripts/smoke_test.py
 ```
 
-Generated files live in `tokens/dist/`. For a project review, run `python scripts/studio.py check /path/to/project` and follow up on reported findings. The original v1 release is preserved in `.archive/v1.0.0/`. See the [upgrade workflow](references/workflows.md#upgrade) before migrating existing projects.
+The original v1 release is preserved under `.archive/v1.0.0/`.

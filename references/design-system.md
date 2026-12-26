@@ -1,8 +1,8 @@
 # ZORA Design Skill — Signature Design System
-Version 2.0.0 · 2026-12-26
+Version 2.1.0 · 2026-12-26
 
 ## Identity
-ZORA is the default visual language for Afridi's future personal products, derived from the latest MoMoney Studio and portfolio modernization direction. Quiet confidence, precise typography, warm-neutral canvas, expressive content, modern modular composition, restrained color, and purposeful motion. It is a foundation rather than a one-size-fits-all skin: adapt the accent and density to each domain. Preserve established branding unless migration is explicitly requested.
+ZORA uses black, white, and grayscale across the UI. ARIA informs the ink-and-paper themes, foreground focus, selected glyphs, and separation of artwork from controls. MoMoney informs the modular layout, inverse primary actions, tabular figures, and preservation of trading and chart interactions. For product context, see the [product references](#product-references).
 
 ## Typography
 - **Manrope**: display, headings, prominent balances, key metrics, editorial titles. Use 600–800 for hierarchy; avoid overuse of ultra-bold.
@@ -11,11 +11,37 @@ ZORA is the default visual language for Afridi's future personal products, deriv
 - Prefer bundled licensed font files for mobile/desktop and optimized self-hosted assets on web; retain license notices. Do not assume fonts are installed or download at runtime. Document fallback (native sans-serif, Noto Sans Bengali or supported script-appropriate face). Respect Dynamic Type/font scaling and line reflow.
 - Default type scale (logical units, adapt to platform): display 48/56, H1 36/44, H2 28/36, H3 22/30, title 18/26, body 16/24, secondary 14/20, label 12/16. Avoid shrinking text to fit; mobile display may use 32/40, desktop hero up to 64/72. Preserve relative hierarchy.
 
-## Color and theme
-Use semantic roles from the baseline or project token source. Define raw values in the theme layer. Base canvas #F3F4F2 (light), #101110 (dark); surface #FFFFFF / #1C1E1C; ink #161616 / #F2F4F1. Primary controls use ink/inverse; finance carries MoMoney's positive #55C878 / #70D991 and negative #E66C65 / #F08A82 as visualization fills only when contrasted adequately. Use status `*Text` roles for readable text, `*Fill` for graphics, and `*Soft` for tinted backgrounds. Measure contrast after compositing translucent overlays. Use `borderStrong` where a boundary conveys information and `borderSubtle` for decorative separators. Distinguish states via labels, icons, shapes or patterns in addition to color. Dark mode is a separately designed theme, not inversion.
-- Base brand accent: neutral ink. Domain accent is an override, not mandatory everywhere. Finance: gain/loss; portfolio: forest accent when desired; music: monochrome/artwork-led accents; business/admin: functional restrained accents.
-- Existing palette and product identity win if the user does not request migration; preserve the ZORA typography and structure where compatible.
-- No decorative rainbow gradients, excessive glass, or shadows. Gradients may communicate content (e.g. chart fills, artwork) with adequate contrast.
+## Black-and-white palette
+
+Use the [canonical tokens](../tokens/tokens.json) through the product theme adapter. Every UI role uses equal red, green, and blue channels. Apply this to shells, controls, focus, overlays, illustrations made from UI primitives, and chart marks.
+
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| Canvas | `#F4F4F4` | `#080808` | Page and app shell |
+| Surface | `#FFFFFF` | `#121212` | Cards, panels, rows |
+| Raised | `#FAFAFA` | `#181818` | Floating surfaces |
+| Subtle / strong | `#EBEBEB` / `#DEDEDE` | `#242424` / `#2E2E2E` | Grouping and interactive states |
+| Text, primary, focus | `#161616` | `#F5F5F5` | Foreground ink and primary fills |
+| On primary | `#FFFFFF` | `#080808` | Copy and glyphs on primary fills |
+
+Use `borderStrong` when a boundary conveys meaning and `borderSubtle` for decorative separators. Offset the focus ring so it contrasts with the surrounding surface on both filled and outlined controls. Use neutral scrims or an opaque surface for controls over media and measure the effective contrast on the result.
+
+Keep source photography, cover art, and product images in their content regions. Set navigation, controls, text, and focus from the ZORA theme, including on screens that contain artwork. Keep content-derived ambience scoped to its own media region. Turn off OS accent or artwork seeding wherever it would tint the UI theme.
+
+## State and data semantics
+
+| State | Visible treatment |
+| --- | --- |
+| Success | Check glyph and a specific confirmation such as “Settings saved” |
+| Error | Error glyph, explicit message, and a nearby recovery action or field hint |
+| Warning | Triangle glyph and a description of what needs attention |
+| Information | Information glyph and useful context |
+| Selected / active | Filled glyph, position, or outline plus selected semantics |
+| Destructive | Explicit action name, meaningful icon where present, and confirmation proportionate to the impact |
+
+Use the semantic `*Text`, `*Fill`, and `*Soft` roles for copy, marks, and backgrounds. The baseline shares tones across status roles. Provide accessible state or message announcements where needed.
+
+For finance, keep signed values and tabular figures. Use filled versus hollow or patterned candles with a labeled legend, and show open, high, low and close in the crosshair readout. Use distinct strokes, markers, and labels for comparable series. Preserve chart gestures, axes, units, and accessible summaries. On trading screens, distinguish Buy and Sell through explicit labels and action hierarchy.
 
 ## Geometry and composition
 Use 4-unit rhythm, 8/12/16/24/32/48/64 as common spacing; web sections 80–120 when space allows. Start with 16–24 mobile insets; responsive grids (4/8/12 columns where useful), max content width ~1280 on broad marketing pages. Establish page hierarchy with natural spacing, structured grids, dividers and negative space. Align comparable data and labels; allow long text and localization. Card radius 16, compact 8–12, modal 24, pills fully round. Use rectangular/smaller-radius panels for dense tables or editorial content. Do not put every element in a card, nest needless containers, or make every control a pill.
@@ -45,4 +71,9 @@ Elevation: flat canvas and surface first, fine separators where needed, subtle s
 Target WCAG 2.2 AA: 4.5:1 normal text, 3:1 large text and meaningful non-text UI against adjacent colors (verify actual pairs, incl. all states); 48 logical-unit touch targets where possible, clear 2-unit focus ring with adequate contrast, labels and semantics, keyboard/TV remote navigation, screen reader status feedback. Test 200% web text zoom/mobile font scaling, long labels, RTL and platform text fallback as relevant; no clipped/truncated critical info. Use system theme and reduced motion settings. Review contrast on actual rendered components, not tokens alone.
 
 ## Implementation and governance
-Maintain one canonical semantic token source and stack-native adapter; theme primitives must be reused. No raw colors/type in feature code unless documented exception. Choose meaningful patterns and native controls rather than visual clones across platforms. Version token and component contract changes; document project-specific overrides in the design decision log. Every screen spec should define states, responsiveness, accessibility, motion and data contracts. Preserve behavior, architecture, public routes and API contracts during redesign unless explicitly authorized.
+Maintain one canonical semantic token source and stack-native adapter; theme primitives must be reused. No raw colors/type in feature code unless documented exception. Choose meaningful patterns and native controls rather than visual clones across platforms. Version token and component contract changes. Log project-specific overrides and keep ZORA UI roles grayscale. Every screen spec should define states, responsiveness, accessibility, motion and data contracts. Preserve behavior, architecture, public routes and API contracts during redesign unless explicitly authorized.
+
+## Product references
+
+- **ARIA:** Use its near-black desktop settings shell, ink/paper switches, and foreground focus as references. Its product light theme retains an Ivory cast and some legacy status roles. ZORA uses equal-channel gray for both themes and every UI status.
+- **MoMoney:** Use the modular market layout, monochrome primary actions, tabular figures, and OHLCV candlestick behavior. The existing app uses red and green graphic accents. Use the grayscale encodings above when applying ZORA to the same patterns.

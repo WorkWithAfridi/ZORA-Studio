@@ -5,7 +5,8 @@
 - Layout and component inventory:
 - Desktop, tablet, mobile / TV adaptations:
 - Loading, populated, empty, offline, error, disabled, permission, success states:
-- Validation and feedback:
+- Validation and feedback, including status labels and glyphs:
+- Grayscale chart or selection encoding, if applicable:
 - Keyboard, focus, screen reader, contrast, font scaling and reduced motion:
 - Motion and transition:
 - Product token overrides and justification:

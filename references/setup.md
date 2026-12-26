@@ -38,4 +38,6 @@ python .agents/skills/zora-studio/scripts/studio.py contrast --tokens docs/desig
 python .agents/skills/zora-studio/scripts/studio.py tokens --tokens docs/design/tokens.json --out path/to/generated --format css
 ```
 
+A ZORA project token source declares `"palette": "grayscale"`. Leave the declaration in place so the CLI checks app-owned role values, including translucent colors. Use the [upgrade workflow](workflows.md#upgrade) when converting older projects.
+
 The format filter accepts `css` (plain CSS), `tailwind`, `dart`, `kotlin`, `swift`, and `dtcg`. Omit it to generate all targets. Set `--out` to a generated-file directory. See the [platform mapping](platforms.md) for integration.

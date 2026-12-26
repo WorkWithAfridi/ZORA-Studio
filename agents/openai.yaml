@@ -1,6 +1,6 @@
 interface:
   display_name: ZORA Design Skill
-  short_description: "Design system and workflows for UI agents"
+  short_description: "Black-and-white design system for UI agents"
   default_prompt: "Use $zora-studio to design, implement, or review UI with ZORA Design Skill."
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg

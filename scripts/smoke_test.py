@@ -49,8 +49,9 @@ def main():
         run(installed, "check", ".", "--strict", directory=project)
 
         product_tokens = project / "docs/design/tokens.json"
-        data = json.loads(product_tokens.read_text(encoding="utf-8"))
-        assert data["version"] == "2.0.0"
+        baseline = product_tokens.read_text(encoding="utf-8")
+        assert baseline == (ROOT / "tokens/tokens.json").read_text(encoding="utf-8")
+        data = json.loads(baseline)
         run(installed, "tokens", "--tokens", product_tokens, "--out", "export", directory=project)
         expected = {
             p.name: p.read_bytes().replace(b"\r\n", b"\n")
@@ -67,6 +68,19 @@ def main():
         del data["themes"]["light"]["text"]
         product_tokens.write_text(json.dumps(data), encoding="utf-8")
         run(installed, "contrast", "--tokens", product_tokens, directory=project, expect=1)
+
+        data = json.loads(baseline)
+        data["themes"]["light"]["infoSoft"] = "#000000FF"
+        product_tokens.write_text(json.dumps(data), encoding="utf-8")
+        audit = run(installed, "contrast", "--tokens", product_tokens, directory=project, expect=1)
+        assert any("infoSoft over surface" in row and "FAIL" in row for row in audit.splitlines())
+
+        data["themes"]["light"]["selection"] = "#00FF001F"
+        product_tokens.write_text(json.dumps(data), encoding="utf-8")
+        audit = run(installed, "check", ".", "--strict", directory=project, expect=1)
+        assert "light/selection must be grayscale" in audit
+        run(installed, "tokens", "--tokens", product_tokens, "--out", "invalid", directory=project, expect=1)
+        assert not (project / "invalid").exists()
 
         agents = project / "AGENTS.md"
         agents.write_text("Project-owned instructions\n", encoding="utf-8")

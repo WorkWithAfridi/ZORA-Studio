@@ -13,4 +13,12 @@ Generate the relevant representation with the [setup guide](setup.md). These out
 
 For all targets keep semantic role names stable, preserve font license notices, and document additional roles in the project decision log. Generate from the canonical product JSON whenever values change.
 
+## Keep native components monochrome
+
+- **Web and Tailwind:** Map text, boundaries, state surfaces, and focus outlines to ZORA tokens. Set the document accent for native form controls from `primary` and check the resulting checked and focus states. Honor OS forced-color settings for accessibility.
+- **Flutter:** Provide explicit error, container, selection, and focus roles. Check the Material defaults that remain after mapping and keep artwork out of color scheme generation.
+- **Compose:** Map error/on-error, inverse, outline, and all surface-container roles. Use ZORA palettes for app appearance and make system bars and widget fallback roles follow the same theme when the app owns them.
+- **SwiftUI:** Apply a monochrome tint to app-owned controls, supply explicit semantic status roles, and check UIKit/AppKit-backed controls in both appearances. Preserve system accessibility appearance overrides.
+- **Design tools:** Keep grayscale roles in both modes. Pair state variants with visible labels, filled or outlined glyphs, and patterns as appropriate.
+
 Interchange specification: [DTCG Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/).
