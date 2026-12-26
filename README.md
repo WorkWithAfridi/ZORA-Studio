@@ -2,13 +2,15 @@
 
 ZORA is a black-and-white design system and an agent skill for building, modernizing, and reviewing web, mobile, and desktop interfaces. It ships with a semantic token source, platform exports, a project starter kit, and workflows for implementation and QA. The skill ID is `zora-studio`.
 
-[Get started](#get-started) · [Give your agent a task](#give-your-agent-a-task) · [Design system](references/design-system.md) · [Design gallery](gallery/README.md)
+[Get started](#get-started) · [Give your agent a task](#give-your-agent-a-task) · [Design system](references/design-system.md) · [Showcases](gallery/README.md) · [Component close-ups](gallery/components.md)
 
-| ARIA desktop player · dark | ARIA desktop player · light |
+| ARIA · Flutter media app | WorkWith-Afridi · React portfolio |
 | --- | --- |
-| ![Dark ARIA player with cover art, waveform, and a white play button](docs/images/aria-playing-desktop-dark.webp) | ![Light ARIA player with the same track and a black play button](docs/images/aria-playing-desktop-light.webp) |
+| ![Dark ARIA player with cover art, waveform, and a white play button](docs/images/aria-playing-desktop-dark.webp) | ![Light portfolio homepage with typography-led introduction and modular profile cards](docs/images/portfolio-desktop-light.webp) |
 
-The [ARIA showcase](gallery/README.md#aria--stillwave) follows the same design across desktop and phone, from Now Playing, library browsing, and search to settings, the equalizer, and offline recovery. MoMoney informs how ZORA handles aligned figures, trading actions, and interactive charts.
+[Explore ARIA](gallery/README.md#aria--stillwave) to see playback, dense controls, and recovery. [Explore WorkWith-Afridi](gallery/README.md#workwith-afridi--portfolio) for an editorial hero, project filters, responsive media cards, and paired light and dark layouts. [Compare the component close-ups](gallery/components.md) for the design decisions behind those screens.
+
+ARIA and the portfolio use hierarchy to support different tasks. In ARIA, listeners operate a player while exploring their library, so playback controls need stable placement. In the portfolio, visitors scan an introduction and decide whether to browse work or make contact, so the main actions come before the supporting modules. Both use tone and spacing to make the next action clear.
 
 ## The ZORA mindset
 
@@ -16,6 +18,15 @@ The [ARIA showcase](gallery/README.md#aria--stillwave) follows the same design a
 - **Make meaning visible.** Give success, errors, warnings, and selection recognizable wording and glyphs. Use signed values, labeled series, and filled or hollow marks in charts. Keep product photography and cover art within their own content areas.
 - **Start with the workflow.** Identify the primary action, recovery paths, and existing behavior. Map roles into the project's theme and reuse its controls. Choose touch or pointer density to suit the interface and use motion to clarify changes.
 - **Review the rendered result.** Check both themes, representative widths, and the input methods people use. Test focus, scaling, reduced motion, and real state transitions. Record what was checked and where verification is incomplete.
+
+## What ZORA gives your project
+
+| Goal | What to use |
+| --- | --- |
+| Ship a new screen with a consistent visual hierarchy | The grayscale token source, typography scale, and platform mapping give the theme a starting point. The [component contracts](references/components.md) explain the behavior shared controls need to preserve. |
+| Modernize an existing UI in place | The [workflow](references/workflows.md) starts from existing routes, tokens, and components. It covers a first usable slice, migration from older roles, and verification across affected states. |
+| Give an agent a reproducible review brief | The [QA guide](references/qa.md) covers rendered checks and what evidence to report when a runtime or device is unavailable. |
+| See the patterns before adopting them | The [showcases](gallery/README.md) include desktop and phone captures, paired themes, and a [component close-up gallery](gallery/components.md). |
 
 ## Get started
 
@@ -95,7 +106,7 @@ The audit looks for missing design docs, token drift, and likely raw color liter
 | [Token source](tokens/tokens.json) and [exports](tokens/dist/) | Canonical values, contrast rules, and generated platform representations |
 | [Setup](references/setup.md) and [platform mappings](references/platforms.md) | Install options, discovery paths, and theme integration |
 | [Agent workflows](references/workflows.md) and [QA](references/qa.md) | Design, implementation, review, migration, and handoff |
-| [Design gallery](gallery/README.md) | ARIA captures, MoMoney references, and earlier product adaptations |
+| [Showcases](gallery/README.md) and [close-ups](gallery/components.md) | ARIA and WorkWith-Afridi across themes, responsive layouts, and individual components |
 
 ## Maintain the package
 

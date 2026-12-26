@@ -1,5 +1,10 @@
 ---
 name: studio-engineering
-description: Deliver project features or refactors in verified vertical slices while preserving architecture and contracts.
+description: Deliver feature changes in verified vertical slices while preserving project contracts and architecture.
 ---
-Read AGENTS.md and current project documentation and status. Identify affected contracts and tests. Implement the smallest cohesive slice using existing conventions. Handle errors, async cancellation, data correctness and security. Verify with relevant checks and real workflows. Record decisions, evidence and limitations. Do not change scope or user work silently.
+
+# Studio engineering
+
+1. Read project instructions and trace the normal entry point through the changed modules. Identify the callers, persistence or data contracts, and existing tests that define behavior.
+2. Implement a complete, small slice using existing boundaries. When relevant, preserve legacy data, prevent duplicate submissions, handle partial failure, and prevent late async results from overwriting a newer state.
+3. Run the narrowest tests and builds that exercise the changed behavior, then exercise the integrated entry point if a runtime is available. Record the command, result, and any blocking data or environment dependency. Update project decisions only for durable contract changes.

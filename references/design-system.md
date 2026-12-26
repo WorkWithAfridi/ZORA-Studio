@@ -76,4 +76,5 @@ Maintain one canonical semantic token source and stack-native adapter; theme pri
 ## Product references
 
 - **ARIA:** Use its near-black desktop settings shell, ink/paper switches, and foreground focus as references. Its product light theme retains an Ivory cast and some legacy status roles. ZORA uses equal-channel gray for both themes and every UI status.
+- **WorkWith-Afridi:** Use the portfolio's display hierarchy, paired actions, modular metrics, and project archive to guide editorial interfaces. On smaller widths, keep the introduction and primary actions ahead of supporting modules. Treat colorful project media as content within grayscale navigation and filters.
 - **MoMoney:** Use the modular market layout, monochrome primary actions, tabular figures, and OHLCV candlestick behavior. The existing app uses red and green graphic accents. Use the grayscale encodings above when applying ZORA to the same patterns.

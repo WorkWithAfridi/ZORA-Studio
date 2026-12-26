@@ -1,10 +1,14 @@
-# ZORA in production projects
+# ZORA in action
 
-These captures document product adaptations. Use the [ZORA design system](../references/design-system.md) for the current grayscale palette. The captured apps may have older tokens or their own product styling.
+ARIA and WorkWith-Afridi show ZORA in two settings. The former is a media app with continuous playback and dense settings. The latter is a public portfolio with an editorial hierarchy and a browsable work archive. The [component close-ups](components.md) compare actions, filters, switches, navigation, and recovery across the two projects.
+
+[ARIA](#aria--stillwave) · [WorkWith-Afridi](#workwith-afridi--portfolio) · [Component close-ups](components.md) · [MoMoney notes](#momoney)
+
+Use the [ZORA design system](../references/design-system.md) for current token values. The examples retain each product's appearance at the time of capture.
 
 ## ARIA / StillWave
 
-ARIA is the main ZORA showcase. Its Flutter app uses an Obsidian dark theme, an Ivory light theme, and a monochrome shell that lets cover art carry the color. ZORA takes the hierarchy and behavior as reference and uses equal-channel gray.
+ARIA’s Flutter app uses an Obsidian dark theme, an Ivory light theme, and a monochrome shell that lets cover art carry the color. ZORA takes the hierarchy and behavior as reference and uses equal-channel gray.
 
 [Playback](#playback-and-queue) · [Library and search](#library-and-search) · [Settings and equalizer](#settings-and-equalizer) · [Offline recovery](#offline-recovery) · [Home and artwork](#home-and-artwork)
 
@@ -60,25 +64,43 @@ The home screens show how the desktop grid and phone feed present the same media
 
 Source: StillWave's Flutter review fixtures under `build/ui-review`. The added desktop captures are 1440 × 900 and the added phone captures are 390 × 844. Screenshots show representative states from the fixture runs.
 
+## WorkWith-Afridi / Portfolio
+
+The React portfolio shows the editorial side of ZORA. On the home page, a large greeting leads into a short professional introduction and two different actions. A modular grid balances the portrait with metrics and supporting content. The light and dark versions retain that hierarchy.
+
+| Home · desktop light | Home · desktop dark |
+| --- | --- |
+| ![Light portfolio homepage with an editorial introduction, two actions, and profile modules](../docs/images/portfolio-desktop-light.webp) | ![Dark portfolio homepage with the same editorial and modular layout](../docs/images/portfolio-desktop-dark.webp) |
+
+### Home on a phone
+
+The introduction and calls to action come first on the phone. The portrait and supporting modules follow in the reading order. Stacked buttons keep the labels and hierarchy legible at the narrower width.
+
+| Home · phone light | Home · phone dark |
+| --- | --- |
+| ![Light phone landing page with stacked primary and secondary actions](../docs/images/portfolio-phone-light.webp) | ![Dark phone landing page with stacked actions and the profile below](../docs/images/portfolio-phone-dark.webp) |
+
+### Project archive
+
+On desktop, project category filters wrap beneath the page introduction, and work imagery occupies a wide frame. On phones, the smaller viewport brings one project card into focus at a time. The captured project imagery is part of the content. The surrounding navigation, filters, and card framing keep their own visual roles.
+
+| Archive · desktop light | Archive · desktop dark |
+| --- | --- |
+| ![Light portfolio project archive with categories above the featured project](../docs/images/portfolio-projects-desktop-light.webp) | ![Dark portfolio project archive with wrapped filters and a large media frame](../docs/images/portfolio-projects-desktop-dark.webp) |
+
+| Archive · phone light | Archive · phone dark |
+| --- | --- |
+| ![Light phone archive with the selected filter, project media, and card title](../docs/images/portfolio-projects-phone-light.webp) | ![Dark phone archive with the same project presented in a narrow column](../docs/images/portfolio-projects-phone-dark.webp) |
+
+Source: public home and projects captures of WorkWith-Afridi, rendered at 1440 px and 390 px viewport widths. The portfolio has its own product palette and uses colored artwork and technology marks.
+
 ## MoMoney
 
 The native Compose trading app uses ink and paper actions, Manrope/Inter with tabular numerals, and modular market surfaces. Its interactive OHLCV candles keep pan, zoom, and crosshair readouts. ZORA keeps that behavior and uses signed values, filled or hollow candles, and labeled chart series in grayscale. MoMoney's original theme uses red and green accents.
 
 Reference: MoMoney's `docs/agent/DECISIONS.md` ADR-010 through ADR-012 and `core/designsystem/chart/CandleChart.kt`.
 
-## Earlier project examples
-
-### WorkWith-Afridi
-
-React portfolio. The desktop landing page pairs an editorial heading and action group with a modular set of profile cards. The mobile layout stacks the groups and keeps the main actions near the introduction.
-
-![Portfolio landing page in desktop light appearance](../docs/images/portfolio-desktop-light.webp)
-
-![Portfolio landing page on a narrow dark viewport](../docs/images/portfolio-phone-dark.webp)
-
-Source: WorkWith-Afridi's public homepage captures at 1440 px and 390 px viewport widths. The examples show two theme and width combinations.
-
-### PixiePicks
+## Earlier project example · PixiePicks
 
 Storefront and Android experience. Neutral controls and navigation frame richer product photography. The category grid prioritizes comparable product tiles while the Android landing page leads with a single collection.
 
