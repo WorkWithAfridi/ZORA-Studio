@@ -4,9 +4,11 @@ ZORA is a black-and-white design system and an agent skill for building, moderni
 
 [Get started](#get-started) · [Give your agent a task](#give-your-agent-a-task) · [Design system](references/design-system.md) · [Design gallery](gallery/README.md)
 
-![ARIA settings with paper-on-ink toggles, labeled rows, and fine dividers](docs/images/aria-settings-dark.webp)
+| ARIA desktop player · dark | ARIA desktop player · light |
+| --- | --- |
+| ![Dark ARIA player with cover art, waveform, and a white play button](docs/images/aria-playing-desktop-dark.webp) | ![Light ARIA player with the same track and a black play button](docs/images/aria-playing-desktop-light.webp) |
 
-ARIA's settings show ZORA's preferred hierarchy through typography, spacing, dividers, and the position of a toggle. MoMoney informs the way ZORA handles aligned figures, trading actions, and interactive charts. The [gallery](gallery/README.md) includes ARIA in both appearances and explains how each project informed the system.
+The [ARIA showcase](gallery/README.md#aria--stillwave) follows the same design across desktop and phone, from Now Playing, library browsing, and search to settings, the equalizer, and offline recovery. MoMoney informs how ZORA handles aligned figures, trading actions, and interactive charts.
 
 ## The ZORA mindset
 

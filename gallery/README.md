@@ -4,21 +4,61 @@ These captures document product adaptations. Use the [ZORA design system](../ref
 
 ## ARIA / StillWave
 
-The Flutter settings screen shows ink-and-paper controls, thin separators, and switches whose position communicates state. ARIA still uses its own Ivory light palette. ZORA takes the contrast and hierarchy as reference and uses equal-channel gray.
+ARIA is the main ZORA showcase. Its Flutter app uses an Obsidian dark theme, an Ivory light theme, and a monochrome shell that lets cover art carry the color. ZORA takes the hierarchy and behavior as reference and uses equal-channel gray.
 
-![ARIA desktop settings in Obsidian with paper switches and grouped settings](../docs/images/aria-settings-dark.webp)
+[Playback](#playback-and-queue) · [Library and search](#library-and-search) · [Settings and equalizer](#settings-and-equalizer) · [Offline recovery](#offline-recovery) · [Home and artwork](#home-and-artwork)
 
-![ARIA desktop settings in Ivory with ink switches and grouped settings](../docs/images/aria-settings-light.webp)
+### Playback and queue
 
-The home captures illustrate ARIA's desktop density, touch-first phone navigation, and separation between the shell and cover art.
+Compare the same track across both desktop appearances. The play button inverts with the theme and keeps its size and central position. The phone layout keeps the cover, waveform, and transport controls in the same reading order. The queue gives the current track its own surface above the upcoming tracks.
 
-![ARIA desktop home in dark appearance](../docs/images/aria-desktop-dark.webp)
+| Desktop dark | Desktop light |
+| --- | --- |
+| ![Dark desktop player with cover artwork, waveform, and a white play button](../docs/images/aria-playing-desktop-dark.webp) | ![Light desktop player with the same track, waveform, and a black play button](../docs/images/aria-playing-desktop-light.webp) |
 
-![ARIA desktop home in light appearance](../docs/images/aria-desktop-light.webp)
+| Phone player | Desktop queue |
+| --- | --- |
+| ![390 px player with cover art above the waveform and playback controls](../docs/images/aria-playing-phone-dark.webp) | ![Queue with the current track, shuffle and save actions, and upcoming tracks](../docs/images/aria-queue-desktop-dark.webp) |
+
+### Library and search
+
+The desktop library puts navigation in a side rail and spreads collections across a wider grid. On phones, navigation moves to the bottom and the mini player remains visible above it. Search uses a field, category filters, and named sections in both layouts.
+
+| Desktop library | Phone library |
+| --- | --- |
+| ![Light desktop library with a navigation rail, filter chips, and modular collections](../docs/images/aria-library-desktop-light.webp) | ![Light 390 px library with category chips, a mini player, and bottom navigation](../docs/images/aria-library-phone-light.webp) |
+
+| Desktop search | Phone search results |
+| --- | --- |
+| ![Dark desktop search with category filters, artists, and recently played tracks](../docs/images/aria-search-desktop-dark.webp) | ![Light 390 px search showing matching tracks above a persistent mini player](../docs/images/aria-search-results-phone-light.webp) |
+
+### Settings and equalizer
+
+Settings use labeled groups and switches whose position communicates state. The equalizer gives the frequency plot, presets, and band sliders separate visual groups.
+
+| Settings dark | Settings light |
+| --- | --- |
+| ![Desktop settings in Obsidian with paper switches and grouped rows](../docs/images/aria-settings-dark.webp) | ![Desktop settings in Ivory with ink switches and grouped rows](../docs/images/aria-settings-light.webp) |
+
+![Dark desktop equalizer with a frequency plot, preset chips, and band sliders](../docs/images/aria-equalizer-desktop-dark.webp)
+
+### Offline recovery
+
+The system status view names the connection problem, tells listeners their saved library is still available, and offers both Retry and Open offline library.
+
+![ARIA offline status with a retry button and an offline library action](../docs/images/aria-no-internet-desktop-dark.webp)
+
+### Home and artwork
+
+The home screens show how the desktop grid and phone feed present the same media categories while artwork retains its own palette.
+
+| Desktop dark | Desktop light |
+| --- | --- |
+| ![ARIA desktop home in dark appearance with media shelves and persistent playback](../docs/images/aria-desktop-dark.webp) | ![ARIA desktop home in light appearance with media shelves and persistent playback](../docs/images/aria-desktop-light.webp) |
 
 ![ARIA phone home with stacked media sections and bottom navigation](../docs/images/aria-phone-dark.webp)
 
-Source: StillWave's Flutter UI review captures under `build/ui-review`. These are rendered fixtures.
+Source: StillWave's Flutter review fixtures under `build/ui-review`. The added desktop captures are 1440 × 900 and the added phone captures are 390 × 844. Screenshots show representative states from the fixture runs.
 
 ## MoMoney
 
