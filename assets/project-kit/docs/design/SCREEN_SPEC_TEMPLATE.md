@@ -1,0 +1,12 @@
+# Screen / flow
+- Goal and primary action:
+- Routes / user roles:
+- Existing behavior and data contract:
+- Layout and component inventory:
+- Desktop, tablet, mobile / TV adaptations:
+- Loading, populated, empty, offline, error, disabled, permission, success states:
+- Validation and feedback:
+- Keyboard, focus, screen reader, contrast, font scaling and reduced motion:
+- Motion and transition:
+- Product token overrides and justification:
+- Acceptance checks and evidence:

@@ -1,0 +1,94 @@
+"""Exercise the distributed CLI in disposable project directories."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = ROOT / "scripts/studio.py"
+SKILL = Path(".agents/skills/zora-studio")
+AGENT_ENTRIES = (
+    SKILL / "SKILL.md",
+    Path(".claude/skills/zora-studio/SKILL.md"),
+    Path(".cursor/rules/zora-studio.mdc"),
+    Path(".github/instructions/zora-studio.instructions.md"),
+    Path(".windsurf/rules/zora-studio.md"),
+    Path(".clinerules/zora-studio.md"),
+    Path("GEMINI.md"),
+)
+
+
+def run(script, *args, directory, expect=0):
+    result = subprocess.run(
+        [sys.executable, str(script), *map(str, args)],
+        cwd=directory,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ, "PYTHONUTF8": "1"},
+    )
+    if result.returncode != expect:
+        raise AssertionError(f"{args}: expected {expect}, got {result.returncode}\n{result.stdout}{result.stderr}")
+    return result.stdout
+
+
+def main():
+    with TemporaryDirectory(prefix="studio-smoke-") as folder:
+        project = Path(folder) / "Project with spaces"
+        project.mkdir()
+        run(CLI, "install", ".", "--agents", "all", "--dry-run", directory=project)
+        assert not list(project.iterdir()), "dry run wrote files"
+        run(CLI, "install", ".", "--agents", "all", directory=project)
+        assert all((project / path).is_file() for path in AGENT_ENTRIES)
+        installed = project / SKILL / "scripts/studio.py"
+        run(installed, "doctor", directory=project)
+        run(installed, "init", ".", directory=project)
+        run(installed, "init", ".", directory=project)
+        run(installed, "check", ".", "--strict", directory=project)
+
+        product_tokens = project / "docs/design/tokens.json"
+        data = json.loads(product_tokens.read_text(encoding="utf-8"))
+        assert data["version"] == "2.0.0"
+        run(installed, "tokens", "--tokens", product_tokens, "--out", "export", directory=project)
+        expected = {
+            p.name: p.read_bytes().replace(b"\r\n", b"\n")
+            for p in (ROOT / "tokens/dist").iterdir()
+            if p.is_file()
+        }
+        assert len(expected) == 6
+        assert {p.name: p.read_bytes() for p in (project / "export").iterdir()} == expected
+
+        data["themes"]["light"]["text"] = data["themes"]["light"]["canvas"]
+        product_tokens.write_text(json.dumps(data), encoding="utf-8")
+        run(installed, "contrast", "--tokens", product_tokens, directory=project, expect=1)
+        run(installed, "check", ".", "--strict", directory=project, expect=1)
+        del data["themes"]["light"]["text"]
+        product_tokens.write_text(json.dumps(data), encoding="utf-8")
+        run(installed, "contrast", "--tokens", product_tokens, directory=project, expect=1)
+
+        agents = project / "AGENTS.md"
+        agents.write_text("Project-owned instructions\n", encoding="utf-8")
+        run(installed, "init", ".", "--stage-conflicts", directory=project, expect=1)
+        assert agents.read_text(encoding="utf-8") == "Project-owned instructions\n"
+        staged = project / "AGENTS.md.studio-new"
+        assert staged.is_file()
+        staged.write_text("Local merge in progress", encoding="utf-8")
+        run(installed, "init", ".", "--stage-conflicts", directory=project, expect=1)
+        assert staged.read_text(encoding="utf-8") == "Local merge in progress"
+
+        offline = Path(folder) / "Offline"
+        offline.mkdir()
+        (offline / "GEMINI.md").write_text("Local Gemini instructions", encoding="utf-8")
+        run(ROOT / "install-zora-studio.py", "--agents", "all", directory=offline, expect=1)
+        assert not (offline / SKILL).exists(), "install with conflicts wrote payload files"
+        (offline / "GEMINI.md").unlink()
+        run(ROOT / "install-zora-studio.py", "--agents", "all", directory=offline)
+        assert all((offline / path).is_file() for path in AGENT_ENTRIES)
+        run(offline / SKILL / "scripts/studio.py", "doctor", directory=offline)
+    print("ZORA smoke checks passed.")
+
+
+if __name__ == "__main__":
+    main()
