@@ -42,9 +42,9 @@ Products are comparable tiles with name, price, and a short status such as "Only
 
 ## Mobile home · soft modular style
 
-![Mobile home board: three phone screens. A wallet screen with a greeting, a dimmed-decimal balance, four quick-action tiles, and signed transaction rows; a shared-bills screen with an inverse hero panel, a range pill, a semicircle gauge, and two status tiles; and a shipping screen with a hero balance, a search pill, a step tracker, and an expanding dock](../docs/images/zora-mobile-dark.png)
+![Mobile home board: three phone screens. an everyday-account screen with an inverse balance panel, round quick actions, a weekly spending chart, and signed transactions; a group savings goal with a semicircle gauge, status tiles, and a share panel; and a delivery screen with an arrival countdown, a vertical step tracker, and an expanding dock](../docs/images/zora-mobile-dark.png)
 
-The three screens share one structure: a greeting or title row with circular icon buttons, a headline amount, tonal modules, and a floating dock. The inverse hero panel carries one filled and one outlined pill action. Minor units are dimmed, a visibility button hides the amount, and a freshness line says how current it is. Money in and out is told apart by arrow, sign, and word. The gauge segments are keyed in the tiles below by filled, mid, and hollow markers, and status pills pair a glyph with a word. The shipping screen uses the expanding dock, where the current item shows its label.
+The three screens share one structure: a greeting or title row with circular icon buttons, an inverse hero panel, tonal modules, and a floating dock. The hero panel pairs one filled action with a secondary action. Minor units are dimmed, a visibility button hides the amount, and a freshness line says how current it is. Money in and out is told apart by arrow, sign, and word. The gauge segments are keyed in the tiles below by filled, mid, and hollow markers, status pills pair a glyph with a word, and the delivery tracker shows its current step with a ring and a time. The delivery screen uses the expanding dock, where the current item shows its label.
 
 The patterns are defined in [soft modular surfaces](../references/design-system.md#soft-modular-surfaces). The board is a visual reference, not a tested mobile viewport.
 

@@ -40,7 +40,7 @@ A [light edition](../docs/images/zora-soft.png) is rendered from the same source
 
 **Hero panel and amount.** The inverse panel holds the headline figure, a freshness line, and paired actions: filled for the primary, outlined for the secondary. Minor units are dimmed. The hidden state shows bullets and an eye-off glyph.
 
-**Pills and status.** Tab pills raise the selected option, and range pills fill it. Status pills pair a glyph with a word. Confirm is filled, Overdue is outlined, and Pending has a dashed edge.
+**Pills and status.** Tab pills raise the selected option, and range pills fill it. Status pills pair a glyph with a word. Remind is filled, Overdue is outlined, and Pending has a dashed edge.
 
 **Tiles and rows.** Quick-action tiles use a glyph circle, a title, and one description line. Transaction rows show a direction arrow, a signed amount, and a status word.
 
