@@ -52,18 +52,18 @@ Elevation: flat canvas and surface first, fine separators where needed, subtle s
 
 ## Soft modular surfaces
 
-Use this style for consumer home and dashboard screens such as a wallet, a shared-bills view, or shipment tracking. It stays within the grayscale palette and the existing radius, spacing, and elevation tokens. Dense tables, editorial layouts, and trading screens keep the flatter treatment above.
+Use this style for consumer home and dashboard screens such as an everyday account, a group savings goal, or live delivery tracking. It stays within the grayscale palette and the existing radius, spacing, and elevation tokens. Dense tables, editorial layouts, and trading screens keep the flatter treatment above.
 
 **Structure.** Stack modules on the canvas with 16-unit insets and 12–16 units between them. Give a module a surface fill and the `sheet` radius (24). Do not add a border; tone separates it. Group related tiles inside a `surfaceSubtle` container, with the tiles on `surface` or `surfaceRaised`, so the grouping reads without lines. Allow one inverse hero panel per screen.
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
 | Hero panel | `primary` fill, `onPrimary` text, `hero` radius (32), 20-unit padding. Secondary copy is `onPrimary` at about 72% opacity. | One per screen. It holds the headline amount, a freshness line, and at most one pair of actions. |
-| Hero actions | Two pills of equal width, 48 high (`control.lg`). The primary is filled with `onPrimary`; the secondary is outlined with `onPrimary` at about 50%. | The filled pill is the screen's primary action. Never fill both. A small light pill such as Top up may sit in the panel's corner for a single related action. |
+| Hero actions | Two pills of equal width, 48 high (`control.lg`). The primary is filled with `onPrimary`; the secondary is outlined with `onPrimary` at about 50%. | The filled pill is the screen's primary action. Never fill both. A small light pill such as Add funds may sit in the panel's corner for a single related action. |
 | Amount | Manrope 700, tabular lining figures, 40–48 on the hero and 22–28 in modules. Minor units (`.00`) drop to half size at about 50% opacity. | Keep the currency symbol and the sign. A hidden amount becomes a row of bullets with an eye-off glyph and the visibility button keeps its label. |
 | Circular icon button | 40 (32 compact, 48 large) circle on `surface` or `surfaceSubtle`; on the hero use `onPrimary` at 24%. | Visibility, notifications, menu, filter. Name each one. A notification dot needs an accessible count or label. |
-| Pill selectors | Tab pills: selected is a `surfaceSubtle` pill with heavier text. Range pills: a track with a `primary` selected pill. | Use for a real grouping such as 1M / 3M / 1Y or Owed to you / You owe. Expose selected state; do not rely on fill alone. |
-| Status pill | 28 high, `soft` fill, glyph and word. Actionable pills use the `primary` fill. Add an outline for an attention state and a dashed edge for a pending state. | Replaces colour-coded badges such as Confirm, Due Fri 27, In transit, Delivered. |
+| Pill selectors | Tab pills: selected is a `surfaceSubtle` pill with heavier text. Range pills: a track with a `primary` selected pill. | Use for a real grouping such as 1W / 1M / 3M or Upcoming / Paid. Expose selected state; do not rely on fill alone. |
+| Status pill | 28 high, `soft` fill, glyph and word. Actionable pills use the `primary` fill. Add an outline for an attention state and a dashed edge for a pending state. | Replaces colour-coded badges such as Remind, Due 14 Mar, On the way, Delivered. |
 | Quick-action tile | `surface` tile, `sheet` radius, a 40 circle glyph, a 16/600 title, and a 13 muted description. Two columns on phones. | The whole tile is one target. Keep descriptions to one line and allow wrapping. |
 | Transaction row | 20-radius row on `surface`: a 40 circle with a direction glyph, name and time, a signed amount, and a status word. | Direction is carried by the arrow, the sign, and the word (Received, Debit, Income), never by hue. |
 | Gauge | A semicircle ring in up to three segments, with a centered amount and caption. Filled `primary` is complete, mid-gray `textMuted` is in progress, and `surfaceStrong` is outstanding. | Key each segment in the adjacent tiles with a filled, mid, or hollow marker and a label. Give the gauge an accessible summary. |
@@ -71,12 +71,25 @@ Use this style for consumer home and dashboard screens such as a wallet, a share
 | Search | A 52-high pill with a leading search glyph and a trailing circular filter button filled with `primary`. | Keep a visible or accessible label. The filter button names what it opens. |
 | Floating dock | A pill on `surfaceRaised` with the overlay shadow, inset 16 from the screen edge and above the safe area. The labelled dock shows an icon and label for every item and raises the current item in `surfaceSubtle`. The expanding dock fills the current item with `primary` and shows its label; other items are icon-only with accessible names. | Use three to five destinations. Content scrolls beneath it, so fade or pad the end of the list. |
 
-**Colour stays out of meaning.** Banking, billing, and shipping apps often use green, red, blue, and amber chips. In ZORA, express the same meanings as follows:
+**More soft patterns.** The same tonal, pill-and-circle language extends to other kinds of apps. Each pattern pairs its state with a glyph, word, shape, or position.
+
+| Scenario | Components | Treatment |
+| --- | --- | --- |
+| Ordering and commerce | Menu or product tile, quantity stepper, filter chips, cart bar, fare or plan card, price breakdown, promo field | Stepper in a `surfaceSubtle` pill with 36-unit circular buttons. Selected chips and plan cards carry a check and a heavier outline. The cart bar is a `primary` pill with the total and one action. Price rows use dotted leaders and a signed discount. |
+| Health and activity | Progress ring, week dots, streak pill, workout row | A ring with a rounded `primary` arc over a `surfaceStrong` track and the value in the centre. Completed days are filled with a check, today is a ring, and future days are empty. Say the remaining amount in words. |
+| Media | Player, mini player, progress bar | A 6-unit progress bar with elapsed and total time. The mini player is a raised pill with a circular play or pause button. Name the transport controls. |
+| Smart home | Dial, device tile, slider, lock status | Reuse the gauge for a dial. Device tiles pair a switch with a label and state text such as On · 70% or Locked, not tone alone. |
+| Messaging | Bubbles, attachment, typing indicator, composer, read receipt | Sent messages use the `primary` fill and sit to the right. Received messages use `surfaceSubtle` and sit to the left. A receipt says Read with a check. The composer is a pill with a circular send button. |
+| Planning | Week strip, event card, task row, progress bar | The selected day is a filled `primary` tile and a dot marks days with events. The current event uses a raised surface with a leading bar and the word Now. A finished task has a check and a strikethrough. |
+| Feedback | Toast, banner, notification row | A toast is a `primary` pill with a short message and an Undo action. A banner uses an outline and a glyph. An unread notification has a filled dot and the word New; a read one has a hollow dot. |
+| Tickets and sheets | Ticket card, bottom sheet, rating | A ticket has notched edges, a dashed divider, large route codes, and a scannable code. A sheet has a handle, a title, a consequence, and a filled primary action over an outlined secondary one. Ratings give the number and count, and stars are filled or outlined. |
+
+**Colour stays out of meaning.** Banking, group-payment, and delivery apps often use green, red, blue, and amber chips. In ZORA, express the same meanings as follows:
 
 | Meaning | ZORA treatment |
 | --- | --- |
 | Money in or out | Sign (+ or −), direction arrow, and a word such as Received or Debit |
-| Needs action | Filled `primary` pill with a verb, such as Confirm |
+| Needs action | Filled `primary` pill with a verb, such as Remind |
 | Upcoming or due | Soft pill with a clock glyph and the date |
 | In progress | Soft pill with an activity glyph (truck) and a partly filled tracker line |
 | Complete | Check glyph, filled node, and the word Delivered or Paid |
@@ -116,5 +129,5 @@ Maintain one canonical semantic token source and stack-native adapter; theme pri
 
 - **ARIA:** Use its near-black desktop settings shell, ink/paper switches, and foreground focus as references. Its product light theme retains an Ivory cast and some legacy status roles. ZORA uses equal-channel gray for both themes and every UI status.
 - **WorkWith-Afridi:** Use the portfolio's display hierarchy, paired actions, modular metrics, and project archive to guide editorial interfaces. On smaller widths, keep the introduction and primary actions ahead of supporting modules. Treat colorful project media as content within grayscale navigation and filters.
-- **Home and dashboard patterns:** Wallet, shared-bills, and shipment-tracking home screens inform the soft modular style: an inverse hero panel with paired pill actions, dimmed minor units, tonal tiles, status pills, a semicircle gauge, a step tracker, and a floating dock. The source apps use green, red, blue, and amber chips. ZORA replaces these with the glyph, word, and sign treatments above.
+- **Home and dashboard patterns:** Account, group-savings, and delivery-tracking home screens inform the soft modular style: an inverse hero panel with pill actions, dimmed minor units, tonal tiles, status pills, a semicircle gauge, a step tracker, and a floating dock. The source apps use green, red, blue, and amber chips. ZORA replaces these with the glyph, word, and sign treatments above.
 - **MoMoney:** Use the modular market layout, monochrome primary actions, tabular figures, and OHLCV candlestick behavior. The existing app uses red and green graphic accents. Use the grayscale encodings above when applying ZORA to the same patterns.

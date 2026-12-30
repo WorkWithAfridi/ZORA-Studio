@@ -6,9 +6,21 @@ ZORA is a black-and-white design system and an agent skill for building, moderni
 
 ![ZORA foundations board in the dark theme: type scale, semantic gray palette with hex values, controls, spacing and radius, line icons, and status messages with glyphs](docs/images/zora-foundations-dark.png)
 
-Every board pairs ZORA's tokens with real interface patterns: aligned cards, layered surfaces, one primary action per group, and meaning carried by words and glyphs instead of colour. Explore the [media, portfolio, finance, commerce, and mobile home boards](gallery/README.md) or inspect [components and states](gallery/components.md).
+Every board pairs ZORA's tokens with real interface patterns: aligned cards, layered surfaces, one primary action per group, and meaning carried by words and glyphs instead of colour. Explore the [media, portfolio, finance, commerce, and soft component boards for everyday, messaging, and travel apps](gallery/README.md) or inspect [components and states](gallery/components.md).
 
 The boards are rendered from HTML that uses the canonical theme values, in [light and dark](gallery/README.md#light-and-dark). They show the visual system; they are not screenshots of shipped apps. The [canonical tokens](tokens/tokens.json) and [component contracts](references/components.md) define the implementation.
+
+## Component showcases
+
+ZORA's soft modular style applies to many kinds of products. Each board shows individual components, not full screens, in both themes. See [every board](gallery/README.md) and [component notes](gallery/components.md#soft-components-across-apps).
+
+![ZORA soft modular components in the dark theme: an inverse hero panel, gauge, pills and status pills, tiles, transaction rows, a progress tracker, a search pill, floating docks, and icon buttons](docs/images/zora-soft-dark.png)
+
+![Everyday app components in the dark theme: a menu item with a stepper, filter chips with a cart bar, an activity ring with streak days, a workout list, a music player, and climate and device controls](docs/images/zora-daily-dark.png)
+
+![Messaging and planning components in the dark theme: a conversation, a week strip with events, a task list, a toast, a banner, and notification rows](docs/images/zora-connect-dark.png)
+
+![Travel and booking components in the dark theme: a boarding pass, a fare selector, a price breakdown, traveller details, ratings, and a confirmation sheet](docs/images/zora-travel-dark.png)
 
 ## The ZORA mindset
 
@@ -24,8 +36,8 @@ The boards are rendered from HTML that uses the canonical theme values, in [ligh
 | Ship a new screen with a consistent visual hierarchy | The grayscale token source, typography scale, and platform mapping give the theme a starting point. The [component contracts](references/components.md) explain the behavior shared controls need to preserve. |
 | Modernize an existing UI in place | The [workflow](references/workflows.md) starts from existing routes, tokens, and components. It covers a first usable slice, migration from older roles, and verification across affected states. |
 | Give an agent a reproducible review brief | The [QA guide](references/qa.md) covers rendered checks and what evidence to report when a runtime or device is unavailable. |
-| See the patterns before adopting them | The [showcases](gallery/README.md) include media, portfolio, finance, commerce, and mobile home boards in both themes, plus a [component specimen gallery](gallery/components.md). |
-| Build a consumer home screen with a hero balance, tiles, and a floating dock | The [soft modular surfaces](references/design-system.md#soft-modular-surfaces) section defines the hero panel, pills, tiles, gauge, tracker, and dock in grayscale, with the [mobile board](gallery/README.md#mobile-home--soft-modular-style) and [specimens](gallery/components.md#soft-modular-components) as references. |
+| See the patterns before adopting them | The [showcases](gallery/README.md) include media, portfolio, finance, commerce, and soft component boards in both themes, plus a [component specimen gallery](gallery/components.md). |
+| Build consumer home screens with a hero balance, tiles, and a floating dock | The [soft modular surfaces](references/design-system.md#soft-modular-surfaces) section defines the hero panel, pills, tiles, gauge, tracker, and dock in grayscale, with the [component specimens](gallery/components.md#soft-modular-components) as a reference. |
 
 ## Get started
 
@@ -105,7 +117,7 @@ The audit looks for missing design docs, token drift, and likely raw color liter
 | [Token source](tokens/tokens.json) and [exports](tokens/dist/) | Canonical values, contrast rules, and generated platform representations |
 | [Setup](references/setup.md) and [platform mappings](references/platforms.md) | Install options, discovery paths, and theme integration |
 | [Agent workflows](references/workflows.md) and [QA](references/qa.md) | Design, implementation, review, migration, and handoff |
-| [Showcases](gallery/README.md) and [component specimens](gallery/components.md) | Foundation, media, portfolio, finance, commerce, mobile home, and component-state boards in light and dark, rendered from [HTML sources](docs/images/source/) |
+| [Showcases](gallery/README.md) and [component specimens](gallery/components.md) | Foundation, media, portfolio, finance, commerce, soft component, and component-state boards in light and dark, rendered from [HTML sources](docs/images/source/) |
 
 ## Maintain the package
 

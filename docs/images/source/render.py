@@ -14,7 +14,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent
-BOARDS = ["foundations", "media", "portfolio", "finance", "commerce", "components", "mobile", "soft"]
+BOARDS = ["foundations", "media", "portfolio", "finance", "commerce", "components", "soft", "daily", "connect", "travel"]
 THEMES = {"light": "", "dark": "-dark"}
 
 

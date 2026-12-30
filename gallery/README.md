@@ -1,8 +1,8 @@
 # ZORA in action
 
-Seven boards show ZORA applied to real interface patterns. Each one uses the same structure: a near-black or light-gray canvas, a twelve-column card grid, and Manrope headings over Inter labels and figures. Every gray comes from the canonical theme. Status, selection, and direction are carried by words, glyphs, position, and fill, never by colour.
+Ten boards show ZORA applied to real interface patterns. Each one uses the same structure: a near-black or light-gray canvas, a twelve-column card grid, and Manrope headings over Inter labels and figures. Every gray comes from the canonical theme. Status, selection, and direction are carried by words, glyphs, position, and fill, never by colour.
 
-[Foundations](#foundations) · [Media](#media--aria-and-stillwave) · [Portfolio](#portfolio) · [Finance](#finance--momoney) · [Commerce](#commerce--pixiepicks) · [Mobile home](#mobile-home--soft-modular-style) · [Components and states](components.md) · [Light and dark](#light-and-dark)
+[Foundations](#foundations) · [Media](#media--aria-and-stillwave) · [Portfolio](#portfolio) · [Finance](#finance--momoney) · [Commerce](#commerce--pixiepicks) · [Components and states](components.md) · [Soft modular components](components.md#soft-modular-components) · [Everyday, messaging, and travel components](components.md#soft-components-across-apps) · [Light and dark](#light-and-dark)
 
 The boards are rendered from HTML, so the text, alignment, and gray values are exact. Product names identify the workflows that inspired each board. The boards do not show the current appearance or implemented behaviour of those apps. All names, figures, products, and artwork are illustrative. Use the [canonical tokens](../tokens/tokens.json), [design system](../references/design-system.md), and [component contracts](../references/components.md) when implementing them.
 
@@ -40,19 +40,17 @@ An implementation must preserve pan, zoom, crosshair values, OHLCV consistency, 
 
 Products are comparable tiles with name, price, and a short status such as "Only 3 left" or "Sold out". In the size picker, the selected size has a heavier outline and the sold-out size is marked with a dashed outline and words. The bag shows quantities, a tax-inclusive total, and one Checkout action. The confirmation uses a check glyph and a named next step. The artwork is abstract placeholder art; ZORA allows full-colour product photography inside content regions.
 
-## Mobile home · soft modular style
+## Soft modular components
 
-![Mobile home board: three phone screens. A wallet screen with a greeting, a dimmed-decimal balance, four quick-action tiles, and signed transaction rows; a shared-bills screen with an inverse hero panel, a range pill, a semicircle gauge, and two status tiles; and a shipping screen with a hero balance, a search pill, a step tracker, and an expanding dock](../docs/images/zora-mobile-dark.png)
+![ZORA soft modular components board: an inverse hero panel with an amount and paired actions, a semicircle gauge with a legend, tab and range pills with status pills, quick-action and stat tiles, signed transaction rows, a progress tracker, a search pill, two floating docks, circular icon buttons, an avatar stack, and a hidden amount](../docs/images/zora-soft-dark.png)
 
-The three screens share one structure: a greeting or title row with circular icon buttons, a headline amount, tonal modules, and a floating dock. The inverse hero panel carries one filled and one outlined pill action. Minor units are dimmed, a visibility button hides the amount, and a freshness line says how current it is. Money in and out is told apart by arrow, sign, and word. The gauge segments are keyed in the tiles below by filled, mid, and hollow markers, and status pills pair a glyph with a word. The shipping screen uses the expanding dock, where the current item shows its label.
-
-The patterns are defined in [soft modular surfaces](../references/design-system.md#soft-modular-surfaces). The board is a visual reference, not a tested mobile viewport.
+Borderless tonal modules, pill controls, circular icon buttons, and a floating dock, shown as individual components. Each one carries its meaning through a glyph, word, sign, or shape. Three more boards apply it to [everyday apps, messaging and planning, and travel and booking](components.md#soft-components-across-apps). See [soft modular components](components.md#soft-modular-components) for notes on each and [soft modular surfaces](../references/design-system.md#soft-modular-surfaces) for the rules.
 
 ## Light and dark
 
 Every board renders in both themes from the same source. The README and galleries use the dark editions. Light editions:
 
-[Foundations](../docs/images/zora-foundations.png) · [Media](../docs/images/zora-media.png) · [Portfolio](../docs/images/zora-portfolio.png) · [Finance](../docs/images/zora-finance.png) · [Commerce](../docs/images/zora-commerce.png) · [Mobile home](../docs/images/zora-mobile.png) · [Components](../docs/images/zora-components.png) · [Soft components](../docs/images/zora-soft.png)
+[Foundations](../docs/images/zora-foundations.png) · [Media](../docs/images/zora-media.png) · [Portfolio](../docs/images/zora-portfolio.png) · [Finance](../docs/images/zora-finance.png) · [Commerce](../docs/images/zora-commerce.png) · [Components](../docs/images/zora-components.png) · [Soft components](../docs/images/zora-soft.png) · [Everyday apps](../docs/images/zora-daily.png) · [Messaging and planning](../docs/images/zora-connect.png) · [Travel and booking](../docs/images/zora-travel.png)
 
 ![ZORA foundations board in the light theme](../docs/images/zora-foundations.png)
 
