@@ -2,15 +2,13 @@
 
 ZORA is a black-and-white design system and an agent skill for building, modernizing, and reviewing web, mobile, and desktop interfaces. It ships with a semantic token source, platform exports, a project starter kit, and workflows for implementation and QA. The skill ID is `zora-studio`.
 
-[Get started](#get-started) · [Give your agent a task](#give-your-agent-a-task) · [Design system](references/design-system.md) · [Showcases](gallery/README.md) · [Component close-ups](gallery/components.md)
+[Get started](#get-started) · [Give your agent a task](#give-your-agent-a-task) · [Design system](references/design-system.md) · [Showcases](gallery/README.md) · [Component specimens](gallery/components.md)
 
-| ARIA · Flutter media app | WorkWith-Afridi · React portfolio |
-| --- | --- |
-| ![Dark ARIA player with cover art, waveform, and a white play button](docs/images/aria-playing-desktop-dark.webp) | ![Light portfolio homepage with typography-led introduction and modular profile cards](docs/images/portfolio-desktop-light.webp) |
+![ZORA dark-mode foundation showcase with grayscale themes, typography, activity rows, controls, iconography, and an architectural feature card](docs/images/zora-foundations-dark.png)
 
-[Explore ARIA](gallery/README.md#aria--stillwave) to see playback, dense controls, and recovery. [Explore WorkWith-Afridi](gallery/README.md#workwith-afridi--portfolio) for an editorial hero, project filters, responsive media cards, and paired light and dark layouts. [Compare the component close-ups](gallery/components.md) for the design decisions behind those screens.
+The showcase uses a shared specimen layout: aligned cards, generous spacing, layered dark surfaces and white primary actions, and clear type hierarchy. Explore the [media, portfolio, finance, and commerce boards](gallery/README.md) or inspect [components and states](gallery/components.md).
 
-ARIA and the portfolio use hierarchy to support different tasks. In ARIA, listeners operate a player while exploring their library, so playback controls need stable placement. In the portfolio, visitors scan an introduction and decide whether to browse work or make contact, so the main actions come before the supporting modules. Both use tone and spacing to make the next action clear.
+These are generated ZORA concept boards, adapted from the product patterns that inform the system. They illustrate visual direction; they are not runtime screenshots or evidence of implemented behavior. The [canonical tokens](tokens/tokens.json) and [component contracts](references/components.md) define the implementation.
 
 ## The ZORA mindset
 
@@ -26,7 +24,7 @@ ARIA and the portfolio use hierarchy to support different tasks. In ARIA, listen
 | Ship a new screen with a consistent visual hierarchy | The grayscale token source, typography scale, and platform mapping give the theme a starting point. The [component contracts](references/components.md) explain the behavior shared controls need to preserve. |
 | Modernize an existing UI in place | The [workflow](references/workflows.md) starts from existing routes, tokens, and components. It covers a first usable slice, migration from older roles, and verification across affected states. |
 | Give an agent a reproducible review brief | The [QA guide](references/qa.md) covers rendered checks and what evidence to report when a runtime or device is unavailable. |
-| See the patterns before adopting them | The [showcases](gallery/README.md) include desktop and phone captures, paired themes, and a [component close-up gallery](gallery/components.md). |
+| See the patterns before adopting them | The [showcases](gallery/README.md) include coordinated media, portfolio, finance, and commerce concept boards, plus a [component specimen gallery](gallery/components.md). |
 
 ## Get started
 
@@ -106,7 +104,7 @@ The audit looks for missing design docs, token drift, and likely raw color liter
 | [Token source](tokens/tokens.json) and [exports](tokens/dist/) | Canonical values, contrast rules, and generated platform representations |
 | [Setup](references/setup.md) and [platform mappings](references/platforms.md) | Install options, discovery paths, and theme integration |
 | [Agent workflows](references/workflows.md) and [QA](references/qa.md) | Design, implementation, review, migration, and handoff |
-| [Showcases](gallery/README.md) and [close-ups](gallery/components.md) | ARIA and WorkWith-Afridi across themes, responsive layouts, and individual components |
+| [Showcases](gallery/README.md) and [component specimens](gallery/components.md) | Coordinated foundation, media, portfolio, finance, commerce, and interaction-state boards |
 
 ## Maintain the package
 

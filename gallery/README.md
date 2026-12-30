@@ -1,111 +1,55 @@
 # ZORA in action
 
-ARIA and WorkWith-Afridi show ZORA in two settings. The former is a media app with continuous playback and dense settings. The latter is a public portfolio with an editorial hierarchy and a browsable work archive. The [component close-ups](components.md) compare actions, filters, switches, navigation, and recovery across the two projects.
+Six concept boards present ZORA through a consistent showcase pattern: a near-black canvas, aligned columns, varied card heights, generous gutters, and strong editorial hierarchy. Charcoal surfaces, light text, and inverse primary actions use the ZORA dark-theme palette. Manrope leads the hierarchy; Inter carries labels, controls, and data.
 
-[ARIA](#aria--stillwave) · [WorkWith-Afridi](#workwith-afridi--portfolio) · [Component close-ups](components.md) · [MoMoney notes](#momoney)
+[Foundations](#foundations) · [ARIA](#aria--stillwave) · [Portfolio](#workwith-afridi--portfolio) · [MoMoney](#momoney) · [PixiePicks](#pixiepicks--commerce) · [Components and states](components.md)
 
-Use the [ZORA design system](../references/design-system.md) for current token values. The examples retain each product's appearance at the time of capture.
+These generated design specimens replace the earlier product screenshots and crops. Product names identify the workflows that inspired each board. The boards do not document the current appearance or implemented behavior of those applications. All figures, products, and project examples are illustrative. Use the [canonical tokens](../tokens/tokens.json), [design system](../references/design-system.md), and [component contracts](../references/components.md) when implementing them.
+
+## Foundations
+
+![ZORA dark-mode foundation board with grayscale swatches, Manrope and Inter typography, activity rows, controls, line icons, and a grayscale architectural feature](../docs/images/zora-foundations-dark.png)
+
+The foundation board brings palette, typography, actions, fields, and imagery into one composition. White primary actions stand out against layered charcoal surfaces. Explicit labels and glyphs give activity rows meaning without colored status accents. The architectural photograph occupies its own content region.
 
 ## ARIA / StillWave
 
-ARIA’s Flutter app uses an Obsidian dark theme, an Ivory light theme, and a monochrome shell that lets cover art carry the color. ZORA takes the hierarchy and behavior as reference and uses equal-channel gray.
+![ARIA dark-mode media concept board with library filters, an upcoming-track list, dark player and waveform, paired mini players, settings, equalizer, and offline recovery](../docs/images/zora-media-dark.png)
 
-[Playback](#playback-and-queue) · [Library and search](#library-and-search) · [Settings and equalizer](#settings-and-equalizer) · [Offline recovery](#offline-recovery) · [Home and artwork](#home-and-artwork)
+The media board groups the library, player, and sound controls into three columns. A prominent inverse play button anchors the transport row. Two dark mini players show how the same hierarchy can adapt between tonal surfaces. Settings use switch position and nearby labels; offline recovery names what remains available and offers Retry and Open offline library.
 
-### Playback and queue
-
-Compare the same track across both desktop appearances. The play button inverts with the theme and keeps its size and central position. The phone layout keeps the cover, waveform, and transport controls in the same reading order. The queue gives the current track its own surface above the upcoming tracks.
-
-| Desktop dark | Desktop light |
-| --- | --- |
-| ![Dark desktop player with cover artwork, waveform, and a white play button](../docs/images/aria-playing-desktop-dark.webp) | ![Light desktop player with the same track, waveform, and a black play button](../docs/images/aria-playing-desktop-light.webp) |
-
-| Phone player | Desktop queue |
-| --- | --- |
-| ![390 px player with cover art above the waveform and playback controls](../docs/images/aria-playing-phone-dark.webp) | ![Queue with the current track, shuffle and save actions, and upcoming tracks](../docs/images/aria-queue-desktop-dark.webp) |
-
-### Library and search
-
-The desktop library puts navigation in a side rail and spreads collections across a wider grid. On phones, navigation moves to the bottom and the mini player remains visible above it. Search uses a field, category filters, and named sections in both layouts.
-
-| Desktop library | Phone library |
-| --- | --- |
-| ![Light desktop library with a navigation rail, filter chips, and modular collections](../docs/images/aria-library-desktop-light.webp) | ![Light 390 px library with category chips, a mini player, and bottom navigation](../docs/images/aria-library-phone-light.webp) |
-
-| Desktop search | Phone search results |
-| --- | --- |
-| ![Dark desktop search with category filters, artists, and recently played tracks](../docs/images/aria-search-desktop-dark.webp) | ![Light 390 px search showing matching tracks above a persistent mini player](../docs/images/aria-search-results-phone-light.webp) |
-
-### Settings and equalizer
-
-Settings use labeled groups and switches whose position communicates state. The equalizer gives the frequency plot, presets, and band sliders separate visual groups.
-
-| Settings dark | Settings light |
-| --- | --- |
-| ![Desktop settings in Obsidian with paper switches and grouped rows](../docs/images/aria-settings-dark.webp) | ![Desktop settings in Ivory with ink switches and grouped rows](../docs/images/aria-settings-light.webp) |
-
-![Dark desktop equalizer with a frequency plot, preset chips, and band sliders](../docs/images/aria-equalizer-desktop-dark.webp)
-
-### Offline recovery
-
-The system status view names the connection problem, tells listeners their saved library is still available, and offers both Retry and Open offline library.
-
-![ARIA offline status with a retry button and an offline library action](../docs/images/aria-no-internet-desktop-dark.webp)
-
-### Home and artwork
-
-The home screens show how the desktop grid and phone feed present the same media categories while artwork retains its own palette.
-
-| Desktop dark | Desktop light |
-| --- | --- |
-| ![ARIA desktop home in dark appearance with media shelves and persistent playback](../docs/images/aria-desktop-dark.webp) | ![ARIA desktop home in light appearance with media shelves and persistent playback](../docs/images/aria-desktop-light.webp) |
-
-![ARIA phone home with stacked media sections and bottom navigation](../docs/images/aria-phone-dark.webp)
-
-Source: StillWave's Flutter review fixtures under `build/ui-review`. The added desktop captures are 1440 × 900 and the added phone captures are 390 × 844. Screenshots show representative states from the fixture runs.
+A working implementation still needs verification of playback, queue changes, search, keyboard access, slider semantics, and responsive reading order. The waveform and album imagery here are illustrative visual content.
 
 ## WorkWith-Afridi / Portfolio
 
-The React portfolio shows the editorial side of ZORA. On the home page, a large greeting leads into a short professional introduction and two different actions. A modular grid balances the portrait with metrics and supporting content. The light and dark versions retain that hierarchy.
+![Dark-mode portfolio concept board with an editorial introduction, paired actions, project metrics, architectural case-study imagery, project filters, a second introduction, and a compact layout specimen](../docs/images/zora-portfolio-dark.png)
 
-| Home · desktop light | Home · desktop dark |
-| --- | --- |
-| ![Light portfolio homepage with an editorial introduction, two actions, and profile modules](../docs/images/portfolio-desktop-light.webp) | ![Dark portfolio homepage with the same editorial and modular layout](../docs/images/portfolio-desktop-dark.webp) |
+The portfolio board puts the introduction and primary action before supporting metrics. A tall case-study image establishes the editorial pace, while labeled archive rows support scanning. Both introduction specimens retain the same white primary action and light text hierarchy. The compact specimen explores how the introduction, actions, and media can be grouped at a smaller scale; it is not a tested mobile viewport.
 
-### Home on a phone
-
-The introduction and calls to action come first on the phone. The portrait and supporting modules follow in the reading order. Stacked buttons keep the labels and hierarchy legible at the narrower width.
-
-| Home · phone light | Home · phone dark |
-| --- | --- |
-| ![Light phone landing page with stacked primary and secondary actions](../docs/images/portfolio-phone-light.webp) | ![Dark phone landing page with stacked actions and the profile below](../docs/images/portfolio-phone-dark.webp) |
-
-### Project archive
-
-On desktop, project category filters wrap beneath the page introduction, and work imagery occupies a wide frame. On phones, the smaller viewport brings one project card into focus at a time. The captured project imagery is part of the content. The surrounding navigation, filters, and card framing keep their own visual roles.
-
-| Archive · desktop light | Archive · desktop dark |
-| --- | --- |
-| ![Light portfolio project archive with categories above the featured project](../docs/images/portfolio-projects-desktop-light.webp) | ![Dark portfolio project archive with wrapped filters and a large media frame](../docs/images/portfolio-projects-desktop-dark.webp) |
-
-| Archive · phone light | Archive · phone dark |
-| --- | --- |
-| ![Light phone archive with the selected filter, project media, and card title](../docs/images/portfolio-projects-phone-light.webp) | ![Dark phone archive with the same project presented in a narrow column](../docs/images/portfolio-projects-phone-dark.webp) |
-
-Source: public home and projects captures of WorkWith-Afridi, rendered at 1440 px and 390 px viewport widths. The portfolio has its own product palette and uses colored artwork and technology marks.
+In a product, preserve project routes and filter behavior, allow long titles, and test how the layout reflows with larger text.
 
 ## MoMoney
 
-The native Compose trading app uses ink and paper actions, Manrope/Inter with tabular numerals, and modular market surfaces. Its interactive OHLCV candles keep pan, zoom, and crosshair readouts. ZORA keeps that behavior and uses signed values, filled or hollow candles, and labeled chart series in grayscale. MoMoney's original theme uses red and green accents.
+![Dark-mode finance concept board with a portfolio balance, signed watchlist changes, filled and hollow candlesticks, transaction history, a price alert, and a limit-order form](../docs/images/zora-finance-dark.png)
 
-Reference: MoMoney's `docs/agent/DECISIONS.md` ADR-010 through ADR-012 and `core/designsystem/chart/CandleChart.kt`.
+The finance board uses aligned figures, explicit signs, and a labeled filled-versus-hollow candle legend. Buy and Sell remain distinct named actions. Balance, watchlist, transaction history, and order entry occupy separate visual groups. Chart marks, axes, and readouts are schematic; they do not represent a live market or a validated data series.
 
-## Earlier project example · PixiePicks
+An implementation must preserve pan, zoom, crosshair values, OHLCV consistency, units, and accessible summaries. See the [data semantics](../references/design-system.md#state-and-data-semantics) and [component contracts](../references/components.md).
 
-Storefront and Android experience. Neutral controls and navigation frame richer product photography. The category grid prioritizes comparable product tiles while the Android landing page leads with a single collection.
+## PixiePicks / Commerce
 
-![PixiePicks desktop shop with a row of product cards](../docs/images/pixiepicks-shop-desktop.webp)
+![Dark-mode commerce concept board with a collection introduction, four grayscale product cards, a featured ceramic vase, shopping bag, checkout action, confirmation, and a compact product card](../docs/images/zora-commerce-dark.png)
 
-![PixiePicks Android storefront with a collection hero](../docs/images/pixiepicks-android-home.webp)
+The commerce board combines collection storytelling with comparable product tiles and a clear shopping bag summary. The featured product has one primary Add to bag action. Confirmation uses a check glyph and a named next action. The grayscale product photography is an art-direction choice for these boards; ZORA also permits original colored photography inside content regions.
 
-Source: the public PixiePicks shop route at 1440 px and the product repository's Android storefront capture in `docs/design-system/screenshots`.
+A working storefront needs quantity updates, accurate totals, inventory states, checkout recovery, and touch and keyboard checks.
+
+## Components and states
+
+The [component specimen board](components.md) applies the same composition to actions, form states, selection, navigation, messages, empty states, recovery, and confirmation.
+
+## Asset notes
+
+The six dark-mode PNG boards and their original editions live in [docs/images](../docs/images/). They were created with the built-in image generation tool and visually reviewed for composition, readable main labels, and grayscale treatment. The [prompt record](../docs/images/PROMPTS.md) includes the generation briefs, foundation correction, and dark-mode edit prompts. Raster text, rendered font shapes, dimensions, and gray values are illustrative; use the source tokens and platform adapters for exact implementation. These images do not establish accessibility conformance or behavior coverage.
+
+Original editions are retained for comparison: [Foundations](../docs/images/zora-foundations.png) · [Media](../docs/images/zora-media.png) · [Portfolio](../docs/images/zora-portfolio.png) · [Finance](../docs/images/zora-finance.png) · [Commerce](../docs/images/zora-commerce.png) · [Components](../docs/images/zora-components.png).

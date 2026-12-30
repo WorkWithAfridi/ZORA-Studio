@@ -1,41 +1,31 @@
-# Component close-ups
+# Components and states
 
-ARIA and WorkWith-Afridi use the same underlying ideas at different scales. ARIA makes repeated actions fast to recognize. The portfolio gives one decision at a time room to breathe. These are crops from the original captures in the [showcase](README.md).
+![ZORA dark-mode component specimen board showing primary, secondary, loading, and disabled actions; selection and navigation; fields and focus; status messages; empty and offline states; and deletion confirmation](../docs/images/zora-components-dark.png)
 
-## Primary actions
+This generated concept board uses the same aligned-card composition as the [product showcases](README.md). It illustrates ZORA's dark-mode grayscale treatment across normal and alternate states. It is a visual brief, not a runtime capture or an accessibility test result.
 
-| ARIA transport | WorkWith-Afridi introduction |
-| --- | --- |
-| ![Waveform and playback row with a prominent circular play button](../docs/images/aria-detail-transport.webp) | ![Solid Explore my work button beside a tonal Book a conversation button](../docs/images/portfolio-detail-actions.webp) |
+## Actions
 
-ARIA uses a larger inverse play button and quieter adjacent icons. WorkWith-Afridi uses one solid navigation action and a tonal secondary action with full labels. In a new implementation, verify a visible focus indicator on both surfaces, accessible names for the glyphs, and enough space for translated labels.
+A filled primary action leads each group; outlined secondary actions remain available without competing for attention. Loading keeps a named action visible alongside its spinner. Disabled appearance is shown separately. In implementation, preserve button width while loading, prevent duplicate submission, and explain unavailable actions when the reason matters.
 
-## Selection and filtering
+## Fields and focus
 
-| ARIA equalizer | WorkWith-Afridi project filters |
-| --- | --- |
-| ![Preset and frequency-band groups with filled selected options, checkmarks, and a labeled slider](../docs/images/aria-detail-equalizer.webp) | ![Project category pills in two rows with All shown selected](../docs/images/portfolio-detail-filters.webp) |
+Persistent labels identify email and password fields. A light outline illustrates focus; the invalid field pairs a glyph with an explicit correction. Implement the focus ring through the theme with a visible offset, associate hints and errors with their fields, and verify keyboard and screen-reader behavior.
 
-ARIA uses both the inverse fill and a checkmark, and displays the current slider value with its unit. The portfolio uses consistent filter labels and clear tonal separation. When sharing the pattern across projects, expose selection through the control's semantics and test what focus does when filtering changes the result list.
+## Selection and navigation
 
-## Surfaces and information hierarchy
+Filled selections, checkmarks, and switch position provide cues beyond tone. Navigation has both labels and icons. Expose selected and checked state through platform semantics, preserve focus when results change, and allow longer or translated labels.
 
-![Portfolio profile card and two metric tiles with distinct labels](../docs/images/portfolio-detail-metrics.webp)
+## Status messages
 
-WorkWith-Afridi gives each figure a label and uses matching dimensions so the numbers read as a set. The softer portrait panel keeps the white metric cards distinct. Use flat content when a boundary adds little, and give grouped metrics enough width for long labels or large text.
+Success, warning, information, and error share grayscale surfaces. Each message has a recognizable glyph and specific wording: Settings saved, Storage almost full, A new version is available, and Upload failed. Try again. Announce relevant changes accessibly and provide a working recovery action where needed.
 
-## Persistent controls
+## Empty states and recovery
 
-| ARIA settings | WorkWith-Afridi navigation |
-| --- | --- |
-| ![Download settings with labeled switches in both on and off positions](../docs/images/aria-detail-switches.webp) | ![Desktop navigation with Projects selected and a separate appearance button](../docs/images/portfolio-detail-navigation.webp) |
+An empty collection offers Add your first item. Offline recovery explains that saved work remains available and gives Retry and Open saved work as named actions. Preserve existing input and progress when recovery can reuse them.
 
-ARIA's switches communicate through position, track tone, and a nearby label. The portfolio keeps route selection separate from the global appearance action. On small screens, preserve access to the same destinations and expose the current route or checked state to assistive technology.
+## Destructive confirmation
 
-## Recovery
+The deletion specimen names the affected collection, states the consequence, and keeps Cancel beside Delete collection. A real dialog must support focus management, dismissal, and focus return, with confirmation proportionate to the impact.
 
-![No internet status with explanatory copy, Retry, and Open offline library](../docs/images/aria-detail-recovery.webp)
-
-ARIA names the condition, tells the user what is still available, and offers two concrete next actions. Reuse that order for recovery in forms, search, and data views. Preserve inputs when a retry can reuse them and place focus where recovery continues.
-
-See the [component contracts](../references/components.md) for implementation and verification guidance.
+Use the [component contracts](../references/components.md) for behavior and the [QA guide](../references/qa.md) for rendered verification. The [prompt record](../docs/images/PROMPTS.md) documents the visual generation process.
