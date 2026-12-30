@@ -1,12 +1,12 @@
 # Showcase board sources
 
-The sixteen PNG boards in `docs/images` are rendered from the HTML in this folder. Each board renders in the light and dark themes.
+The fourteen PNG boards in `docs/images` are rendered from the HTML in this folder. Each board renders in the light and dark themes.
 
 | File | Purpose |
 | --- | --- |
 | `showcase.css` | Theme values copied from `tokens/tokens.json`, plus shared card, control, and type styles |
 | `showcase.js` | Theme selection, the line icon set, swatch labels read from the theme, and schematic chart and waveform data |
-| `foundations.html` … `soft.html` | One board per file. `mobile.html` shows three phone home screens and `soft.html` shows the soft modular components |
+| `foundations.html` … `soft.html` | One board per file. `soft.html` shows the soft modular components |
 | `render.py` | Renders every board, or the boards you name, with headless Chrome |
 
 From the repository root:

@@ -211,34 +211,3 @@ svg { display: block; }
 .avatars .add { margin-left: 8px; color: var(--text); }
 .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 .key.a { background: var(--primary); } .key.b { background: var(--text-muted); } .key.c { box-shadow: inset 0 0 0 1.5px var(--border-strong); background: var(--surface); }
-.fade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(to bottom, transparent, var(--canvas) 70%); pointer-events: none; }
-
-/* Phone frame for mobile boards */
-.phone { position: relative; width: 360px; height: 100%; border-radius: 44px; background: var(--canvas); overflow: hidden; box-shadow: 0 0 0 1px var(--border-subtle), 0 2px 6px #16161610, 0 12px 32px #16161614; display: flex; flex-direction: column; gap: 14px; padding: 0 16px; }
-:root[data-theme="dark"] .phone { box-shadow: 0 0 0 1px var(--border-subtle), 0 12px 32px #00000066; }
-.status-bar { height: 44px; flex: none; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 12px 4px; font: 600 15px Inter; }
-.status-bar .sys { display: flex; gap: 5px; align-items: center; }
-.status-bar .bat { width: 24px; height: 12px; border-radius: 4px; background: var(--text); }
-.phone .dock { position: absolute; left: 16px; right: 16px; bottom: 22px; }
-.phone .home-bar { position: absolute; bottom: 7px; left: 50%; width: 120px; height: 4px; margin-left: -60px; border-radius: 2px; background: var(--text); }
-
-/* Vertical tracker and bar chart */
-.vsteps { display: flex; flex-direction: column; }
-.vs { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: start; position: relative; padding-bottom: 14px; font: 600 14px/20px Inter; }
-.vs:last-child { padding-bottom: 0; }
-.vs small { display: block; font: 400 12px/16px Inter; color: var(--text-muted); }
-.vs .t { font: 500 13px/20px Inter; color: var(--text-secondary); }
-.vs .mk { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; z-index: 1; }
-.vs::before { content: ""; position: absolute; left: 12px; top: 28px; bottom: 0; width: 4px; border-radius: 2px; background: var(--primary); }
-.vs.next::before { background: var(--surface-strong); }
-.vs:last-child::before { display: none; }
-.vs.todo .mk { background: var(--surface); box-shadow: inset 0 0 0 2px var(--border-strong); }
-.vs.cur .mk { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--primary); }
-.bars7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 84px; }
-.bars7 > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; font: 500 11px/14px Inter; color: var(--text-muted); }
-.bars7 > div > i { display: block; width: 100%; border-radius: 8px; background: var(--surface-strong); }
-.bars7 > div.on { color: var(--text); font-weight: 700; }
-.bars7 > div.on > i { background: var(--primary); }
-.acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.acts > div { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 500 12px/16px Inter; color: var(--text-secondary); }
-.acts .round { width: 52px; height: 52px; }

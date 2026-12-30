@@ -41,7 +41,6 @@
     receipt: '<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12h6"/>',
     phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
     wallet: '<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><circle cx="16" cy="13.8" r="1" fill="currentColor"/>',
-    scan: '<path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M4 12h16"/>',
     chat: '<path d="M5 5.5h14a1.5 1.5 0 011.500 1.500v8A1.500 1.500 0 0119 16.500h-7L7.500 20v-3.500H5A1.500 1.500 0 013.500 15v-8A1.500 1.500 0 015 5.500z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>',
