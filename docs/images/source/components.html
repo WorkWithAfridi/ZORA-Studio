@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZORA · Components</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.grid { grid-template-rows: 316px 192px 1fr; }
+.c5 { grid-column: span 5; } .c7 { grid-column: span 7; }
+.msgs .msg { padding: 10px 12px; }
+.center { gap: 10px; padding: 18px; }
+.center .glyph { width: 40px !important; height: 40px !important; border-radius: 12px !important; }
+.c4 { grid-column: span 4; }
+.c6 { grid-column: span 6; }
+.state { display: grid; grid-template-columns: 1fr 76px; align-items: center; gap: 10px; }
+.state .k { font-size: 12px; color: var(--text-muted); text-align: right; }
+.tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 6px; background: var(--surface-raised); }
+.tabbar > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-radius: 12px; font: 500 12px Inter; color: var(--text-muted); }
+.tabbar > div.on { background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border-subtle); }
+.tabs span { padding: 0 0 10px; color: var(--text-secondary); font-weight: 500; }
+.tabs span.on { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text); }
+.msgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.center { align-items: center; text-align: center; justify-content: center; }
+.dialog { background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 32px #00000024; }
+</style></head>
+<body>
+<header class="top">
+  <div class="mark">Z</div><span class="brand">ZORA</span><span class="sep"></span><h1>Components &amp; states</h1>
+  <div class="meta"><span class="tag" data-theme-name></span><span class="tag">Contracts in references/components.md</span></div>
+</header>
+<main class="grid">
+  <section class="card c4">
+    <span class="label">Actions</span>
+    <div class="stack" style="gap:10px">
+      <div class="state"><span class="btn primary block">Save changes</span><span class="k">Primary</span></div>
+      <div class="state"><span class="btn secondary block">Preview</span><span class="k">Secondary</span></div>
+      <div class="state"><span class="btn primary block focus">Save changes</span><span class="k">Focus</span></div>
+      <div class="state"><span class="btn primary block"><span class="spinner"></span>Saving…</span><span class="k">Loading</span></div>
+      <div class="state"><span class="btn disabled block">Save changes</span><span class="k">Disabled</span></div>
+    </div>
+  </section>
+
+  <section class="card c4">
+    <span class="label">Fields</span>
+    <label class="field"><span>Email</span><div class="input focus">mara@studio.dev</div></label>
+    <label class="field"><span>Password</span><div class="input"><span class="ph" style="flex:1">••••••••••</span><i data-i="eye" class="sm"></i></div></label>
+    <label class="field"><span>Workspace URL</span><div class="input invalid">zora studio</div>
+      <span class="hint"><i data-i="alert" class="sm"></i>Use letters, numbers, and hyphens only.</span></label>
+  </section>
+
+  <section class="card c4">
+    <span class="label">Selection</span>
+    <div class="stack" style="gap:12px">
+      <div class="row"><span class="check on"><i data-i="check" class="sm"></i></span>Email notifications</div>
+      <div class="row"><span class="check"></span>Weekly digest</div>
+      <div class="row"><span class="radio on"></span>Monthly billing<span class="radio" style="margin-left:16px"></span>Yearly</div>
+      <div class="between"><span>Auto-save drafts</span><span class="toggle on"></span></div>
+    </div>
+    <div class="seg"><span class="on">List</span><span>Grid</span><span>Board</span></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip on"><i data-i="check" class="sm"></i>Design</span><span class="chip">Engineering</span><span class="chip">Research</span></div>
+  </section>
+
+  <section class="card c5">
+    <span class="label">Navigation</span>
+    <div class="tabs"><span class="on">Overview</span><span>Activity</span><span>Members</span><span>Settings</span></div>
+    <div class="tabbar">
+      <div class="on"><i data-i="home"></i>Home</div><div><i data-i="search"></i>Search</div><div><i data-i="library"></i>Library</div><div><i data-i="user"></i>Profile</div>
+    </div>
+  </section>
+
+  <section class="card c7">
+    <span class="label">Status messages</span>
+    <div class="msgs">
+      <div class="msg"><span class="glyph"><i data-i="check-circle" class="sm"></i></span><div><b>Settings saved</b><span class="small secondary">Synced to all devices.</span></div></div>
+      <div class="msg"><span class="glyph"><i data-i="alert" class="sm"></i></span><div><b>Storage almost full</b><span class="small secondary">2.1 GB of 2.5 GB used.</span></div></div>
+      <div class="msg"><span class="glyph"><i data-i="info" class="sm"></i></span><div><b>New version available</b><span class="small secondary">Restart to update.</span></div></div>
+      <div class="msg"><span class="glyph"><i data-i="x-circle" class="sm"></i></span><div><b>Upload failed</b><span class="small secondary">File exceeds 20 MB.</span></div></div>
+    </div>
+  </section>
+
+  <section class="card c4 center">
+    <div class="glyph" style="width:48px;height:48px;border-radius:14px"><i data-i="folder" class="lg"></i></div>
+    <div class="title">No items yet</div>
+    <div class="small secondary" style="max-width:240px">Collections you create appear here. Start with one item and add more later.</div>
+    <span class="btn primary"><i data-i="plus" class="sm"></i>Add your first item</span>
+  </section>
+
+  <section class="card c4 center">
+    <div class="glyph" style="width:48px;height:48px;border-radius:14px"><i data-i="wifi-off" class="lg"></i></div>
+    <div class="title">You're offline</div>
+    <div class="small secondary" style="max-width:250px">Your saved work is still available. We'll sync changes when you reconnect.</div>
+    <div class="row"><span class="btn primary"><i data-i="refresh" class="sm"></i>Retry</span><span class="btn secondary">Open saved work</span></div>
+  </section>
+
+  <section class="card c4" style="background:var(--surface-subtle);justify-content:center;padding:16px">
+    <div class="dialog">
+      <div class="row"><div class="glyph"><i data-i="trash" class="sm"></i></div><span class="title">Delete “Winter shoot”?</span></div>
+      <div class="small secondary">This permanently removes the collection and its 48 photos. This can't be undone.</div>
+      <div class="row" style="justify-content:flex-end;margin-top:4px"><span class="btn secondary">Cancel</span><span class="btn primary">Delete collection</span></div>
+    </div>
+  </section>
+</main>
+<script src="showcase.js"></script>
+</body></html>

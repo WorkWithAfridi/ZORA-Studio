@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZORA · Portfolio</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.grid { grid-template-rows: 0.9fr 0.9fr 1.35fr; }
+.intro { grid-column: span 7; grid-row: span 2; padding: 28px; gap: 16px; }
+.intro .hero { font: 700 50px/56px Manrope; letter-spacing: -.03em; }
+.intro .hero span { color: var(--text-disabled); }
+.metrics { grid-column: span 5; }
+.metric .v { font: 700 36px/44px Manrope; letter-spacing: -.02em; }
+.case { grid-column: span 5; padding: 0; gap: 0; flex-direction: row; }
+.case .art { width: 46%; border-radius: 0; flex: none; }
+.case .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.archive { grid-column: span 8; }
+.proj { display: grid; grid-template-columns: 56px 1fr 140px 56px 24px; gap: 16px; align-items: center; }
+.proj .art { width: 56px; height: 40px; border-radius: 8px; }
+.compact { grid-column: span 4; flex-direction: row; gap: 20px; }
+.phone { width: 168px; flex: none; border: 1px solid var(--border-strong); border-radius: 24px; padding: 14px 12px; display: flex; flex-direction: column; gap: 9px; background: var(--canvas); }
+.phone .bar { height: 4px; width: 40px; border-radius: 2px; background: var(--border-strong); align-self: center; }
+</style></head>
+<body>
+<header class="top">
+  <div class="mark">Z</div><span class="brand">ZORA</span><span class="sep"></span><h1>Portfolio</h1>
+  <div class="meta"><span class="tag" data-theme-name></span><span class="tag">Editorial patterns</span></div>
+</header>
+<main class="grid">
+  <section class="card intro">
+    <div class="between"><span class="row strong"><span class="mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">AK</span>Studio Afridi</span>
+      <div class="row secondary" style="gap:20px"><span class="strong" style="color:var(--text)">Work</span><span>About</span><span>Writing</span><span class="btn sm secondary">Contact</span></div></div>
+    <span class="tag" style="align-self:flex-start;margin-top:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--text)"></span>Available for new projects</span>
+    <div class="hero">Calm software,<br><span>built to last.</span></div>
+    <p class="secondary" style="font-size:16px;line-height:24px;max-width:480px">Product engineer designing and shipping mobile apps, web platforms, and the design systems behind them.</p>
+    <div class="row" style="margin-top:auto"><span class="btn lg primary">View selected work<i data-i="arrow-right" class="sm"></i></span><span class="btn lg secondary">Download CV</span></div>
+  </section>
+
+  <section class="card metrics">
+    <span class="label">At a glance</span>
+    <div class="grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:center">
+      <div class="metric"><div class="v">40+</div><div class="small secondary">Products shipped</div></div>
+      <div class="metric"><div class="v">8 yrs</div><div class="small secondary">Building for mobile and web</div></div>
+      <div class="metric"><div class="v">12</div><div class="small secondary">Open-source projects</div></div>
+    </div>
+  </section>
+
+  <section class="card case">
+    <div class="art"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+      <rect class="a3" width="200" height="200"/><path class="a1" d="M0 200V120h40V90h40V60h40V30h80v170z"/><path class="a2" d="M40 200v-80h40v80zM120 200V60h40v140z"/>
+    </svg></div>
+    <div class="body">
+      <span class="label">Case study · Fintech</span>
+      <div class="title">A calmer trading app</div>
+      <div class="small secondary">Rebuilt market views around tabular figures, signed values, and one clear primary action.</div>
+      <span class="row strong small" style="margin-top:auto">Read case study<i data-i="arrow-ur" class="sm"></i></span>
+    </div>
+  </section>
+
+  <section class="card archive">
+    <div class="between"><span class="label">Project archive</span>
+      <div class="row" style="gap:8px"><span class="chip on">All · 24</span><span class="chip">Mobile</span><span class="chip">Web</span><span class="chip">Design systems</span></div></div>
+    <div class="stack list grow" style="justify-content:space-between;gap:0">
+      <div class="proj"><div class="art"><svg viewBox="0 0 56 40"><circle class="a2" cx="34" cy="20" r="12"/></svg></div><div><div class="strong">Stillwave</div><div class="small muted">Offline-first music player</div></div><span class="small secondary">Mobile · Flutter</span><span class="small muted">2026</span><i data-i="arrow-ur" class="sm"></i></div>
+      <div class="proj"><div class="art"><svg viewBox="0 0 56 40"><path class="a2" d="M0 40l18-18 12 10 26-22v30z"/></svg></div><div><div class="strong">MoMoney</div><div class="small muted">Native trading and watchlists</div></div><span class="small secondary">Mobile · Compose</span><span class="small muted">2025</span><i data-i="arrow-ur" class="sm"></i></div>
+      <div class="proj"><div class="art"><svg viewBox="0 0 56 40"><rect class="a1" x="14" y="8" width="12" height="24" rx="6"/><rect class="a2" x="30" y="14" width="12" height="18" rx="4"/></svg></div><div><div class="strong">PixiePicks</div><div class="small muted">Storefront and Android shop</div></div><span class="small secondary">Web · Android</span><span class="small muted">2025</span><i data-i="arrow-ur" class="sm"></i></div>
+      <div class="proj"><div class="art"><svg viewBox="0 0 56 40"><rect class="a4" x="12" y="10" width="10" height="20" rx="2"/><rect class="a2" x="24" y="10" width="10" height="20" rx="2"/><rect class="a1" x="36" y="10" width="10" height="20" rx="2"/></svg></div><div><div class="strong">ZORA</div><div class="small muted">Grayscale design system and agent skill</div></div><span class="small secondary">Design system</span><span class="small muted">2026</span><i data-i="arrow-ur" class="sm"></i></div>
+    </div>
+  </section>
+
+  <section class="card compact">
+    <div class="stack" style="gap:10px;flex:1">
+      <span class="label">Compact layout</span>
+      <div class="small secondary">On narrow screens the introduction and primary action come first. Metrics and the archive follow in one column.</div>
+      <div class="stack small" style="gap:6px;margin-top:auto">
+        <div class="row"><span class="tag solid">1</span>Introduction</div>
+        <div class="row"><span class="tag solid">2</span>Primary actions</div>
+        <div class="row"><span class="tag">3</span>Metrics, archive</div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="bar"></div>
+      <div style="font:700 19px/23px Manrope;letter-spacing:-.02em;margin-top:6px">Calm software, <span style="color:var(--text-disabled)">built to last.</span></div>
+      <span class="btn sm primary block">View selected work</span>
+      <span class="btn sm secondary block">Download CV</span>
+      <div class="art" style="flex:1;border-radius:10px"><svg viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice"><path class="a1" d="M0 80V50h25V35h25V20h50v60z"/></svg></div>
+    </div>
+  </section>
+</main>
+<script src="showcase.js"></script>
+</body></html>

@@ -1,55 +1,53 @@
 # ZORA in action
 
-Six concept boards present ZORA through a consistent showcase pattern: a near-black canvas, aligned columns, varied card heights, generous gutters, and strong editorial hierarchy. Charcoal surfaces, light text, and inverse primary actions use the ZORA dark-theme palette. Manrope leads the hierarchy; Inter carries labels, controls, and data.
+Six boards show ZORA applied to real interface patterns. Each one uses the same structure: a near-black or light-gray canvas, a twelve-column card grid, and Manrope headings over Inter labels and figures. Every gray comes from the canonical theme. Status, selection, and direction are carried by words, glyphs, position, and fill, never by colour.
 
-[Foundations](#foundations) · [ARIA](#aria--stillwave) · [Portfolio](#workwith-afridi--portfolio) · [MoMoney](#momoney) · [PixiePicks](#pixiepicks--commerce) · [Components and states](components.md)
+[Foundations](#foundations) · [Media](#media--aria-and-stillwave) · [Portfolio](#portfolio) · [Finance](#finance--momoney) · [Commerce](#commerce--pixiepicks) · [Components and states](components.md) · [Light and dark](#light-and-dark)
 
-These generated design specimens replace the earlier product screenshots and crops. Product names identify the workflows that inspired each board. The boards do not document the current appearance or implemented behavior of those applications. All figures, products, and project examples are illustrative. Use the [canonical tokens](../tokens/tokens.json), [design system](../references/design-system.md), and [component contracts](../references/components.md) when implementing them.
+The boards are rendered from HTML, so the text, alignment, and gray values are exact. Product names identify the workflows that inspired each board. The boards do not show the current appearance or implemented behaviour of those apps. All names, figures, products, and artwork are illustrative. Use the [canonical tokens](../tokens/tokens.json), [design system](../references/design-system.md), and [component contracts](../references/components.md) when implementing them.
 
 ## Foundations
 
-![ZORA dark-mode foundation board with grayscale swatches, Manrope and Inter typography, activity rows, controls, line icons, and a grayscale architectural feature](../docs/images/zora-foundations-dark.png)
+![ZORA foundations board: a Manrope and Inter type scale, eight semantic grays with hex values, a primary and secondary button, a focused email field, a checkbox and switch, spacing and radius steps, sixteen line icons, and four status messages](../docs/images/zora-foundations-dark.png)
 
-The foundation board brings palette, typography, actions, fields, and imagery into one composition. White primary actions stand out against layered charcoal surfaces. Explicit labels and glyphs give activity rows meaning without colored status accents. The architectural photograph occupies its own content region.
+The type scale lists each step with its size and line height. The palette labels show each role's hex value, read directly from the theme. Controls show the primary/secondary pair and a focused field. The four status messages share one surface and are told apart only by glyph and wording.
 
-## ARIA / StillWave
+## Media · ARIA and StillWave
 
-![ARIA dark-mode media concept board with library filters, an upcoming-track list, dark player and waveform, paired mini players, settings, equalizer, and offline recovery](../docs/images/zora-media-dark.png)
+![Media board: library navigation with Library selected, playlists, a now-playing card with waveform progress and transport controls, an up-next queue, playback switches, and an offline recovery card](../docs/images/zora-media-dark.png)
 
-The media board groups the library, player, and sound controls into three columns. A prominent inverse play button anchors the transport row. Two dark mini players show how the same hierarchy can adapt between tonal surfaces. Settings use switch position and nearby labels; offline recovery names what remains available and offers Retry and Open offline library.
+The selected navigation item uses a raised surface and a heavier weight. Waveform progress is shown by filled versus unfilled bars, and the queue marks the playing track with a glyph and the word "Playing". Switches pair position with a label and a short description. The offline card says what still works and offers Retry and Open downloads.
 
-A working implementation still needs verification of playback, queue changes, search, keyboard access, slider semantics, and responsive reading order. The waveform and album imagery here are illustrative visual content.
+An implementation still needs checks for playback, queue changes, keyboard access, slider semantics, and reading order at narrow widths.
 
-## WorkWith-Afridi / Portfolio
+## Portfolio
 
-![Dark-mode portfolio concept board with an editorial introduction, paired actions, project metrics, architectural case-study imagery, project filters, a second introduction, and a compact layout specimen](../docs/images/zora-portfolio-dark.png)
+![Portfolio board: an editorial introduction with paired actions, three headline metrics, a case-study card, a filterable project archive, and a compact layout showing reading order on a narrow screen](../docs/images/zora-portfolio-dark.png)
 
-The portfolio board puts the introduction and primary action before supporting metrics. A tall case-study image establishes the editorial pace, while labeled archive rows support scanning. Both introduction specimens retain the same white primary action and light text hierarchy. The compact specimen explores how the introduction, actions, and media can be grouped at a smaller scale; it is not a tested mobile viewport.
+The introduction and primary action lead, with metrics and the case study beside them. The archive lists each project's name, summary, platform, and year, with the selected filter shown as a filled chip. The compact specimen shows the reading order on narrow screens: introduction, actions, then supporting content. It is a layout guide, not a tested mobile viewport.
 
-In a product, preserve project routes and filter behavior, allow long titles, and test how the layout reflows with larger text.
+## Finance · MoMoney
 
-## MoMoney
+![Finance board: portfolio value with a signed daily change, a watchlist with arrow glyphs and signed percentages, a candlestick chart with OHLCV readout and hollow/filled legend, recent activity, a buy order form, and a price alert](../docs/images/zora-finance-dark.png)
 
-![Dark-mode finance concept board with a portfolio balance, signed watchlist changes, filled and hollow candlesticks, transaction history, a price alert, and a limit-order form](../docs/images/zora-finance-dark.png)
+Every change carries a sign and an arrow glyph. Candles are hollow when the close is at or above the open and filled when it is below, as the legend explains. The crosshair readout shows open, high, low, close, and volume. Buy and Sell are named segments, and the order form shows the estimated total before review. Chart data is schematic.
 
-The finance board uses aligned figures, explicit signs, and a labeled filled-versus-hollow candle legend. Buy and Sell remain distinct named actions. Balance, watchlist, transaction history, and order entry occupy separate visual groups. Chart marks, axes, and readouts are schematic; they do not represent a live market or a validated data series.
+An implementation must preserve pan, zoom, crosshair values, OHLCV consistency, units, and accessible summaries. See [state and data semantics](../references/design-system.md#state-and-data-semantics).
 
-An implementation must preserve pan, zoom, crosshair values, OHLCV consistency, units, and accessible summaries. See the [data semantics](../references/design-system.md#state-and-data-semantics) and [component contracts](../references/components.md).
+## Commerce · PixiePicks
 
-## PixiePicks / Commerce
+![Commerce board: a collection hero, a six-item product grid with filters, a product detail card with size selection and a sold-out size, a bag with quantity steppers and total, and an order confirmation](../docs/images/zora-commerce-dark.png)
 
-![Dark-mode commerce concept board with a collection introduction, four grayscale product cards, a featured ceramic vase, shopping bag, checkout action, confirmation, and a compact product card](../docs/images/zora-commerce-dark.png)
+Products are comparable tiles with name, price, and a short status such as "Only 3 left" or "Sold out". In the size picker, the selected size has a heavier outline and the sold-out size is marked with a dashed outline and words. The bag shows quantities, a tax-inclusive total, and one Checkout action. The confirmation uses a check glyph and a named next step. The artwork is abstract placeholder art; ZORA allows full-colour product photography inside content regions.
 
-The commerce board combines collection storytelling with comparable product tiles and a clear shopping bag summary. The featured product has one primary Add to bag action. Confirmation uses a check glyph and a named next action. The grayscale product photography is an art-direction choice for these boards; ZORA also permits original colored photography inside content regions.
+## Light and dark
 
-A working storefront needs quantity updates, accurate totals, inventory states, checkout recovery, and touch and keyboard checks.
+Every board renders in both themes from the same source. The README and galleries use the dark editions. Light editions:
 
-## Components and states
+[Foundations](../docs/images/zora-foundations.png) · [Media](../docs/images/zora-media.png) · [Portfolio](../docs/images/zora-portfolio.png) · [Finance](../docs/images/zora-finance.png) · [Commerce](../docs/images/zora-commerce.png) · [Components](../docs/images/zora-components.png)
 
-The [component specimen board](components.md) applies the same composition to actions, form states, selection, navigation, messages, empty states, recovery, and confirmation.
+![ZORA foundations board in the light theme](../docs/images/zora-foundations.png)
 
 ## Asset notes
 
-The six dark-mode PNG boards and their original editions live in [docs/images](../docs/images/). They were created with the built-in image generation tool and visually reviewed for composition, readable main labels, and grayscale treatment. The [prompt record](../docs/images/PROMPTS.md) includes the generation briefs, foundation correction, and dark-mode edit prompts. Raster text, rendered font shapes, dimensions, and gray values are illustrative; use the source tokens and platform adapters for exact implementation. These images do not establish accessibility conformance or behavior coverage.
-
-Original editions are retained for comparison: [Foundations](../docs/images/zora-foundations.png) · [Media](../docs/images/zora-media.png) · [Portfolio](../docs/images/zora-portfolio.png) · [Finance](../docs/images/zora-finance.png) · [Commerce](../docs/images/zora-commerce.png) · [Components](../docs/images/zora-components.png).
+The boards are built from HTML and CSS in [docs/images/source](../docs/images/source/) and rendered with headless Chrome at 2400 × 1800. To update them after a token change, edit `showcase.css` and run `python docs/images/source/render.py`. The images illustrate the visual system. They do not establish accessibility conformance or behaviour coverage; use the [QA guide](../references/qa.md) for rendered verification.

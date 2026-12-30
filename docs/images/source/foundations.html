@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZORA · Foundations</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.grid { grid-template-rows: 188px 1fr 210px; }
+.type { grid-column: span 5; grid-row: span 2; }
+.aa { font: 700 120px/1 Manrope; letter-spacing: -.04em; }
+.scale > div { display: grid; grid-template-columns: 1fr 80px; align-items: baseline; }
+.scale .spec { text-align: right; font-size: 12px; color: var(--text-muted); }
+.palette { grid-column: span 7; }
+.swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+.swatches .sw { height: 64px; border-radius: 10px; border: 1px solid var(--border-subtle); }
+.swatches b { display: block; font: 600 12px/16px Inter; margin-top: 8px; }
+.swatches .hex { font-size: 11px; color: var(--text-muted); }
+.controls { grid-column: span 4; }
+.space { grid-column: span 3; }
+.bar { height: 10px; border-radius: 3px; background: var(--text); }
+.radii { display: flex; gap: 10px; }
+.radii div { width: 40px; height: 40px; border: 1.5px solid var(--text); border-right: 0; border-bottom: 0; }
+.icons { grid-column: span 5; }
+.iconset { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; color: var(--text); }
+.iconset > div { aspect-ratio: 1; border-radius: 10px; background: var(--surface-raised); border: 1px solid var(--border-subtle); display: grid; place-items: center; }
+.meaning { grid-column: span 7; }
+.meaning .msgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style></head>
+<body>
+<header class="top">
+  <div class="mark">Z</div><span class="brand">ZORA</span><span class="sep"></span><h1>Foundations</h1>
+  <div class="meta"><span class="tag" data-theme-name></span><span class="tag">Tokens v2.1.0</span></div>
+</header>
+<main class="grid">
+  <section class="card type">
+    <div class="between"><span class="label">Typography</span><span class="small muted">Manrope / Inter</span></div>
+    <div class="between" style="align-items:flex-end">
+      <div class="aa">Aa</div>
+      <div class="small secondary" style="text-align:right;line-height:20px">Display &amp; headings · Manrope<br>Body, labels &amp; data · Inter<br><span class="strong" style="color:var(--text)">0123456789</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="stack list scale grow" style="justify-content:space-between">
+      <div><span class="display" style="font-size:36px;line-height:44px;letter-spacing:-.02em">Make room</span><span class="spec">H1 · 36/44</span></div>
+      <div><span class="h2">For what matters</span><span class="spec">H2 · 28/36</span></div>
+      <div><span class="title">Clear at every scale</span><span class="spec">Title · 18/26</span></div>
+      <div><span style="font-size:16px;line-height:24px">Body text carries the reading load.</span><span class="spec">Body · 16/24</span></div>
+      <div><span style="font:600 12px/16px Inter;letter-spacing:.01em">LABEL · TABULAR 1,204.50</span><span class="spec">Label · 12/16</span></div>
+    </div>
+  </section>
+
+  <section class="card palette">
+    <div class="between"><span class="label">Semantic palette</span><span class="small muted">Equal-channel gray · no hue</span></div>
+    <div class="swatches">
+      <div data-token="canvas"><div class="sw"></div><b>Canvas</b><span class="hex"></span></div>
+      <div data-token="surface"><div class="sw"></div><b>Surface</b><span class="hex"></span></div>
+      <div data-token="surface-subtle"><div class="sw"></div><b>Subtle</b><span class="hex"></span></div>
+      <div data-token="border-subtle"><div class="sw"></div><b>Border</b><span class="hex"></span></div>
+      <div data-token="border-strong"><div class="sw"></div><b>Outline</b><span class="hex"></span></div>
+      <div data-token="text-muted"><div class="sw"></div><b>Muted</b><span class="hex"></span></div>
+      <div data-token="text-secondary"><div class="sw"></div><b>Secondary</b><span class="hex"></span></div>
+      <div data-token="primary"><div class="sw"></div><b>Primary</b><span class="hex"></span></div>
+    </div>
+  </section>
+
+  <section class="card controls">
+    <span class="label">Controls</span>
+    <div class="row"><span class="btn primary">Continue</span><span class="btn secondary">View details</span></div>
+    <label class="field"><span>Email</span><div class="input focus">you@studio.dev</div></label>
+    <div class="between"><div class="row"><span class="check on"><i data-i="check" class="sm"></i></span>Remember me</div><span class="toggle on"></span></div>
+  </section>
+
+  <section class="card space">
+    <span class="label">Spacing · 4 pt</span>
+    <div class="stack" style="gap:7px">
+      <div class="row small muted"><span class="bar" style="width:8px"></span>8</div>
+      <div class="row small muted"><span class="bar" style="width:16px"></span>16</div>
+      <div class="row small muted"><span class="bar" style="width:24px"></span>24</div>
+      <div class="row small muted"><span class="bar" style="width:48px"></span>48</div>
+    </div>
+    <span class="label" style="margin-top:2px">Radius</span>
+    <div class="radii"><div style="border-top-left-radius:8px"></div><div style="border-top-left-radius:12px"></div><div style="border-top-left-radius:16px"></div><div style="border-top-left-radius:24px"></div></div>
+    <div class="small muted">8 · 12 · 16 · 24</div>
+  </section>
+
+  <section class="card icons">
+    <div class="between"><span class="label">Icons</span><span class="small muted">Line · 1.75 stroke · 24 grid</span></div>
+    <div class="iconset">
+      <div><i data-i="home" class="lg"></i></div><div><i data-i="search" class="lg"></i></div><div><i data-i="library" class="lg"></i></div><div><i data-i="bell" class="lg"></i></div>
+      <div><i data-i="user" class="lg"></i></div><div><i data-i="settings" class="lg"></i></div><div><i data-i="bag" class="lg"></i></div><div><i data-i="download" class="lg"></i></div>
+      <div><i data-i="heart" class="lg"></i></div><div><i data-i="mail" class="lg"></i></div><div><i data-i="lock" class="lg"></i></div><div><i data-i="folder" class="lg"></i></div>
+      <div><i data-i="play" class="lg"></i></div><div><i data-i="sliders" class="lg"></i></div><div><i data-i="truck" class="lg"></i></div><div><i data-i="globe" class="lg"></i></div>
+    </div>
+  </section>
+
+  <section class="card meaning">
+    <div class="between"><span class="label">Meaning without colour</span><span class="small muted">Glyph + words, every time</span></div>
+    <div class="msgs">
+      <div class="msg"><span class="glyph"><i data-i="check-circle" class="sm"></i></span><div><b>Settings saved</b><span class="small secondary">Changes apply on next sync.</span></div></div>
+      <div class="msg"><span class="glyph"><i data-i="alert" class="sm"></i></span><div><b>Storage almost full</b><span class="small secondary">2.1 GB of 2.5 GB used.</span></div></div>
+      <div class="msg"><span class="glyph"><i data-i="info" class="sm"></i></span><div><b>Update available</b><span class="small secondary">Version 2.1 is ready.</span></div></div>
+      <div class="msg"><span class="glyph"><i data-i="x-circle" class="sm"></i></span><div><b>Upload failed</b><span class="small secondary">Check the file and try again.</span></div></div>
+    </div>
+  </section>
+</main>
+<script src="showcase.js"></script>
+</body></html>

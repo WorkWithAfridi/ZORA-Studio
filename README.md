@@ -4,11 +4,11 @@ ZORA is a black-and-white design system and an agent skill for building, moderni
 
 [Get started](#get-started) · [Give your agent a task](#give-your-agent-a-task) · [Design system](references/design-system.md) · [Showcases](gallery/README.md) · [Component specimens](gallery/components.md)
 
-![ZORA dark-mode foundation showcase with grayscale themes, typography, activity rows, controls, iconography, and an architectural feature card](docs/images/zora-foundations-dark.png)
+![ZORA foundations board in the dark theme: type scale, semantic gray palette with hex values, controls, spacing and radius, line icons, and status messages with glyphs](docs/images/zora-foundations-dark.png)
 
-The showcase uses a shared specimen layout: aligned cards, generous spacing, layered dark surfaces and white primary actions, and clear type hierarchy. Explore the [media, portfolio, finance, and commerce boards](gallery/README.md) or inspect [components and states](gallery/components.md).
+Every board pairs ZORA's tokens with real interface patterns: aligned cards, layered surfaces, one primary action per group, and meaning carried by words and glyphs instead of colour. Explore the [media, portfolio, finance, and commerce boards](gallery/README.md) or inspect [components and states](gallery/components.md).
 
-These are generated ZORA concept boards, adapted from the product patterns that inform the system. They illustrate visual direction; they are not runtime screenshots or evidence of implemented behavior. The [canonical tokens](tokens/tokens.json) and [component contracts](references/components.md) define the implementation.
+The boards are rendered from HTML that uses the canonical theme values, in [light and dark](gallery/README.md#light-and-dark). They show the visual system; they are not screenshots of shipped apps. The [canonical tokens](tokens/tokens.json) and [component contracts](references/components.md) define the implementation.
 
 ## The ZORA mindset
 
@@ -24,7 +24,7 @@ These are generated ZORA concept boards, adapted from the product patterns that 
 | Ship a new screen with a consistent visual hierarchy | The grayscale token source, typography scale, and platform mapping give the theme a starting point. The [component contracts](references/components.md) explain the behavior shared controls need to preserve. |
 | Modernize an existing UI in place | The [workflow](references/workflows.md) starts from existing routes, tokens, and components. It covers a first usable slice, migration from older roles, and verification across affected states. |
 | Give an agent a reproducible review brief | The [QA guide](references/qa.md) covers rendered checks and what evidence to report when a runtime or device is unavailable. |
-| See the patterns before adopting them | The [showcases](gallery/README.md) include coordinated media, portfolio, finance, and commerce concept boards, plus a [component specimen gallery](gallery/components.md). |
+| See the patterns before adopting them | The [showcases](gallery/README.md) include media, portfolio, finance, and commerce boards in both themes, plus a [component specimen gallery](gallery/components.md). |
 
 ## Get started
 

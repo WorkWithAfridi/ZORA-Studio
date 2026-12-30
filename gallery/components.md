@@ -1,31 +1,35 @@
 # Components and states
 
-![ZORA dark-mode component specimen board showing primary, secondary, loading, and disabled actions; selection and navigation; fields and focus; status messages; empty and offline states; and deletion confirmation](../docs/images/zora-components-dark.png)
+![ZORA component board: primary, secondary, focus, loading, and disabled actions; focused, default, and invalid fields; checkboxes, radios, a switch, a segmented control, and chips; tabs and a bottom navigation bar; four status messages; an empty state; offline recovery; and a delete confirmation dialog](../docs/images/zora-components-dark.png)
 
-This generated concept board uses the same aligned-card composition as the [product showcases](README.md). It illustrates ZORA's dark-mode grayscale treatment across normal and alternate states. It is a visual brief, not a runtime capture or an accessibility test result.
+This board uses the same card grid as the [product showcases](README.md) and shows each component in its main states. A [light edition](../docs/images/zora-components.png) is rendered from the same source. It is a visual reference, not a runtime capture or an accessibility test result.
 
 ## Actions
 
-A filled primary action leads each group; outlined secondary actions remain available without competing for attention. Loading keeps a named action visible alongside its spinner. Disabled appearance is shown separately. In implementation, preserve button width while loading, prevent duplicate submission, and explain unavailable actions when the reason matters.
+Each row names its state. Primary is filled; secondary is outlined. Focus adds a ring offset from the button. Loading keeps the label visible next to a spinner. Disabled uses a subtle fill with muted text. In implementation, keep the button width while loading, prevent duplicate submission, and explain unavailable actions when the reason matters.
 
-## Fields and focus
+## Fields
 
-Persistent labels identify email and password fields. A light outline illustrates focus; the invalid field pairs a glyph with an explicit correction. Implement the focus ring through the theme with a visible offset, associate hints and errors with their fields, and verify keyboard and screen-reader behavior.
+Labels sit above every field and stay visible. The focused field has a 2-unit outline. The invalid field pairs a stronger outline with a warning glyph and a specific correction: "Use letters, numbers, and hyphens only." Associate hints and errors with their fields and verify keyboard and screen-reader behaviour.
 
-## Selection and navigation
+## Selection
 
-Filled selections, checkmarks, and switch position provide cues beyond tone. Navigation has both labels and icons. Expose selected and checked state through platform semantics, preserve focus when results change, and allow longer or translated labels.
+Checked state is shown by a filled box with a check glyph, radio selection by a filled ring, and switch state by thumb position. The segmented control raises the selected option; the selected chip is filled and also carries a check. Expose selected and checked state through platform semantics and allow for longer or translated labels.
+
+## Navigation
+
+Tabs mark the current page with a heavier weight and an underline. The bottom navigation bar pairs every icon with a label and raises the current destination. Preserve the current route for assistive technology and keep destinations reachable on small screens.
 
 ## Status messages
 
-Success, warning, information, and error share grayscale surfaces. Each message has a recognizable glyph and specific wording: Settings saved, Storage almost full, A new version is available, and Upload failed. Try again. Announce relevant changes accessibly and provide a working recovery action where needed.
+Success, warning, information, and error share one surface. Each has its own glyph and specific wording: Settings saved, Storage almost full, New version available, and Upload failed. Announce relevant changes and provide a recovery action where needed.
 
 ## Empty states and recovery
 
-An empty collection offers Add your first item. Offline recovery explains that saved work remains available and gives Retry and Open saved work as named actions. Preserve existing input and progress when recovery can reuse them.
+The empty state explains what will appear and offers one action, Add your first item. Offline recovery says saved work is still available and offers Retry and Open saved work. Preserve existing input and progress when recovery can reuse them.
 
 ## Destructive confirmation
 
-The deletion specimen names the affected collection, states the consequence, and keeps Cancel beside Delete collection. A real dialog must support focus management, dismissal, and focus return, with confirmation proportionate to the impact.
+The dialog names the collection, states the consequence and that it cannot be undone, and puts Cancel next to Delete collection. A real dialog needs focus management, dismissal, and focus return, with confirmation proportionate to the impact.
 
-Use the [component contracts](../references/components.md) for behavior and the [QA guide](../references/qa.md) for rendered verification. The [prompt record](../docs/images/PROMPTS.md) documents the visual generation process.
+Use the [component contracts](../references/components.md) for behaviour and the [QA guide](../references/qa.md) for rendered verification. The board's source is in [docs/images/source](../docs/images/source/).
