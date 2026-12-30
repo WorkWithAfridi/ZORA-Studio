@@ -1,6 +1,6 @@
 ---
 name: zora-studio
-description: Apply or review ZORA's black-and-white design system for web, mobile, and desktop UI. Use for projects adopting ZORA, screen or component work with ZORA tokens, and design QA across themes, layout, states, and accessibility.
+description: Apply or review ZORA's black-and-white design system for web, mobile, and desktop UI. Use for projects adopting ZORA, monochrome or grayscale redesigns, light and dark theme work, screen or component work with ZORA tokens, and design QA across themes, layout, states, and accessibility.
 ---
 
 # ZORA Design Skill

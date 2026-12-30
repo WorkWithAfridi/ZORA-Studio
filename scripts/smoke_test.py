@@ -1,6 +1,7 @@
 """Exercise the distributed CLI in disposable project directories."""
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -101,7 +102,27 @@ def main():
         run(ROOT / "install-zora-studio.py", "--agents", "all", directory=offline)
         assert all((offline / path).is_file() for path in AGENT_ENTRIES)
         run(offline / SKILL / "scripts/studio.py", "doctor", directory=offline)
+    check_showcase_theme()
     print("ZORA smoke checks passed.")
+
+
+def check_showcase_theme():
+    """The showcase boards copy theme values into CSS; keep them in step with the token source."""
+    css = (ROOT / "docs/images/source/showcase.css").read_text(encoding="utf-8")
+    themes = json.loads((ROOT / "tokens/tokens.json").read_text(encoding="utf-8"))["themes"]
+    aliases = {"soft": "positiveSoft", "fill": "positiveFill"}
+    for name, roles in themes.items():
+        marker = f':root[data-theme="{name}"] {{'
+        assert marker in css, f"showcase.css has no {name} theme block"
+        block = css.split(marker, 1)[1].split("}", 1)[0]
+        for decl in filter(None, (d.strip() for d in block.split(";"))):
+            var, value = (part.strip() for part in decl.split(":", 1))
+            key = var.removeprefix("--")
+            key = aliases.get(key, re.sub(r"-(\w)", lambda m: m.group(1).upper(), key))
+            assert key in roles, f"showcase.css {name}: unknown role {var}"
+            assert value.upper() == roles[key].upper(), (
+                f"showcase.css {name} {var} is {value}; tokens.json {key} is {roles[key]}"
+            )
 
 
 if __name__ == "__main__":

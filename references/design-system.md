@@ -22,6 +22,9 @@ Use the [canonical tokens](../tokens/tokens.json) through the product theme adap
 | Raised | `#FAFAFA` | `#181818` | Floating surfaces |
 | Subtle / strong | `#EBEBEB` / `#DEDEDE` | `#242424` / `#2E2E2E` | Grouping and interactive states |
 | Text, primary, focus | `#161616` | `#F5F5F5` | Foreground ink and primary fills |
+| Text secondary / muted | `#545454` / `#5E5E5E` | `#B8B8B8` / `#A3A3A3` | Supporting copy, captions, and metadata |
+| Text disabled | `#9A9A9A` | `#707070` | Unavailable controls only, paired with semantics |
+| Border subtle / strong | `#D9D9D9` / `#787878` | `#292929` / `#7D7D7D` | Decorative separators / meaningful boundaries and outlines |
 | On primary | `#FFFFFF` | `#080808` | Copy and glyphs on primary fills |
 
 Use `borderStrong` when a boundary conveys meaning and `borderSubtle` for decorative separators. Offset the focus ring so it contrasts with the surrounding surface on both filled and outlined controls. Use neutral scrims or an opaque surface for controls over media and measure the effective contrast on the result.

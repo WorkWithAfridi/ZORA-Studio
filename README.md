@@ -104,7 +104,7 @@ The audit looks for missing design docs, token drift, and likely raw color liter
 | [Token source](tokens/tokens.json) and [exports](tokens/dist/) | Canonical values, contrast rules, and generated platform representations |
 | [Setup](references/setup.md) and [platform mappings](references/platforms.md) | Install options, discovery paths, and theme integration |
 | [Agent workflows](references/workflows.md) and [QA](references/qa.md) | Design, implementation, review, migration, and handoff |
-| [Showcases](gallery/README.md) and [component specimens](gallery/components.md) | Coordinated foundation, media, portfolio, finance, commerce, and interaction-state boards |
+| [Showcases](gallery/README.md) and [component specimens](gallery/components.md) | Foundation, media, portfolio, finance, commerce, and component-state boards in light and dark, rendered from [HTML sources](docs/images/source/) |
 
 ## Maintain the package
 
@@ -116,5 +116,7 @@ python scripts/studio.py bundle
 python scripts/studio.py doctor
 python scripts/smoke_test.py
 ```
+
+When theme values change, update `docs/images/source/showcase.css` to match and re-render the showcase boards with `python docs/images/source/render.py`. The smoke test fails if the stylesheet drifts from the token source.
 
 The original v1 release is preserved under `.archive/v1.0.0/`.
