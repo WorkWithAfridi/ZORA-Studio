@@ -71,6 +71,19 @@ Use this style for consumer home and dashboard screens such as an everyday accou
 | Search | A 52-high pill with a leading search glyph and a trailing circular filter button filled with `primary`. | Keep a visible or accessible label. The filter button names what it opens. |
 | Floating dock | A pill on `surfaceRaised` with the overlay shadow, inset 16 from the screen edge and above the safe area. The labelled dock shows an icon and label for every item and raises the current item in `surfaceSubtle`. The expanding dock fills the current item with `primary` and shows its label; other items are icon-only with accessible names. | Use three to five destinations. Content scrolls beneath it, so fade or pad the end of the list. |
 
+**More soft patterns.** The same tonal, pill-and-circle language extends to other kinds of apps. Each pattern pairs its state with a glyph, word, shape, or position.
+
+| Scenario | Components | Treatment |
+| --- | --- | --- |
+| Ordering and commerce | Menu or product tile, quantity stepper, filter chips, cart bar, fare or plan card, price breakdown, promo field | Stepper in a `surfaceSubtle` pill with 36-unit circular buttons. Selected chips and plan cards carry a check and a heavier outline. The cart bar is a `primary` pill with the total and one action. Price rows use dotted leaders and a signed discount. |
+| Health and activity | Progress ring, week dots, streak pill, workout row | A ring with a rounded `primary` arc over a `surfaceStrong` track and the value in the centre. Completed days are filled with a check, today is a ring, and future days are empty. Say the remaining amount in words. |
+| Media | Player, mini player, progress bar | A 6-unit progress bar with elapsed and total time. The mini player is a raised pill with a circular play or pause button. Name the transport controls. |
+| Smart home | Dial, device tile, slider, lock status | Reuse the gauge for a dial. Device tiles pair a switch with a label and state text such as On · 70% or Locked, not tone alone. |
+| Messaging | Bubbles, attachment, typing indicator, composer, read receipt | Sent messages use the `primary` fill and sit to the right. Received messages use `surfaceSubtle` and sit to the left. A receipt says Read with a check. The composer is a pill with a circular send button. |
+| Planning | Week strip, event card, task row, progress bar | The selected day is a filled `primary` tile and a dot marks days with events. The current event uses a raised surface with a leading bar and the word Now. A finished task has a check and a strikethrough. |
+| Feedback | Toast, banner, notification row | A toast is a `primary` pill with a short message and an Undo action. A banner uses an outline and a glyph. An unread notification has a filled dot and the word New; a read one has a hollow dot. |
+| Tickets and sheets | Ticket card, bottom sheet, rating | A ticket has notched edges, a dashed divider, large route codes, and a scannable code. A sheet has a handle, a title, a consequence, and a filled primary action over an outlined secondary one. Ratings give the number and count, and stars are filled or outlined. |
+
 **Colour stays out of meaning.** Banking, group-payment, and delivery apps often use green, red, blue, and amber chips. In ZORA, express the same meanings as follows:
 
 | Meaning | ZORA treatment |

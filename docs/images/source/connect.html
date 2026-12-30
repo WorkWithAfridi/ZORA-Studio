@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZORA · Messaging and planning</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.grid { grid-template-rows: 1.32fr 1fr; }
+.evc { padding: 10px 14px; }
+.day { height: 60px; }
+.c4 { grid-column: span 4; } .c8 { grid-column: span 8; } .tall { grid-row: span 2; }
+.tiny { font: 400 12px/16px Inter; color: var(--text-muted); }
+.file { display: flex; align-items: center; gap: 10px; align-self: flex-end; padding: 10px 14px 10px 10px; border-radius: 20px; background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--border-subtle); max-width: 80%; }
+.file .round { background: var(--surface); }
+.datechip { align-self: center; }
+</style></head>
+<body>
+<header class="top">
+  <div class="mark">Z</div><span class="brand">ZORA</span><span class="sep"></span><h1>Messaging and planning</h1>
+  <div class="meta"><span class="tag" data-theme-name></span><span class="tag">Chat · calendar · tasks · feedback · illustrative data</span></div>
+</header>
+<main class="grid">
+
+  <section class="panel c4 tall">
+    <div class="between"><span class="label">Conversation</span><span class="avatars" style="padding:2px 4px 2px 2px"><span class="av" style="width:28px;height:28px;font-size:10px">NA</span><span class="av" style="width:28px;height:28px;font-size:10px">RK</span></span></div>
+    <div class="stack" style="gap:10px;flex:1;justify-content:flex-end">
+      <span class="status datechip">Yesterday</span>
+      <div class="bub">Can you check the ferry times?</div>
+      <div class="bub me">On it.</div>
+      <span class="status datechip">Today</span>
+      <div class="bub">Morning! Still good for Saturday?</div>
+      <div class="bub me">Yes, meeting Sofia at the pier at 10.</div>
+      <div class="bub">Did you book the ferry yet?</div>
+      <div class="bub me">Yes, 10:30 from the main pier. Sending the tickets now.</div>
+      <div class="file"><span class="round sm"><i data-i="receipt" class="sm"></i></span><div><div class="strong small">Ferry tickets.pdf</div><div class="tiny">240 KB · 2 passengers</div></div></div>
+      <div class="msgmeta" style="align-self:flex-end"><i data-i="check" class="sm"></i>Read 9:41 AM</div>
+      <div class="bub">Perfect. I'll bring snacks.</div>
+      <span class="typing"><i></i><i></i><i></i></span>
+    </div>
+    <div class="composer"><i data-i="clip"></i><span class="ph">Message Nia</span><span class="round primary"><i data-i="send" class="sm"></i></span></div>
+  </section>
+
+  <section class="panel c8">
+    <div class="between"><span class="label">Week strip and schedule</span><span class="range sm"><span>Day</span><span class="on">Week</span><span>Month</span></span></div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">
+      <div class="day">Mon<b>3</b><i class="dot"></i></div><div class="day">Tue<b>4</b></div><div class="day on">Wed<b>5</b><i class="dot"></i></div><div class="day">Thu<b>6</b><i class="dot"></i></div><div class="day">Fri<b>7</b></div><div class="day">Sat<b>8</b><i class="dot"></i></div><div class="day">Sun<b>9</b></div>
+    </div>
+    <div class="stack" style="gap:8px;flex:1;justify-content:space-between">
+      <div class="ev"><span class="tm">9:00</span><div class="evc"><div class="between"><span class="n">Design review</span><span class="status"><i data-i="video" class="sm"></i>Video</span></div><span class="s"><i data-i="clock" class="sm"></i>45 min · 4 people</span></div></div>
+      <div class="ev"><span class="tm">11:30</span><div class="evc now"><div class="between"><span class="n">Lunch with Ravi</span><span class="status action">Now</span></div><span class="s"><i data-i="pin" class="sm"></i>Cais do Sodré · 20 min walk</span></div></div>
+      <div class="ev"><span class="tm">15:00</span><div class="evc"><div class="between"><span class="n">Quarterly planning</span><span class="status"><i data-i="users" class="sm"></i>6 going</span></div><span class="s"><i data-i="pin" class="sm"></i>Studio room 2</span></div></div>
+    </div>
+  </section>
+
+  <section class="panel c4">
+    <div class="between"><span class="label">Tasks</span><span class="status">3 of 5 done</span></div>
+    <div class="bar"><i style="width:60%"></i></div>
+    <div class="stack" style="flex:1;justify-content:space-between">
+      <div class="todo done"><span class="check on"><i data-i="check" class="sm"></i></span><span class="n">Confirm ferry tickets</span></div>
+      <div class="todo done"><span class="check on"><i data-i="check" class="sm"></i></span><span class="n">Pack camera gear</span></div>
+      <div class="todo"><span class="check"></span><span class="n">Pay venue deposit</span><span class="status"><i data-i="clock" class="sm"></i>Fri</span></div>
+      <div class="todo"><span class="check"></span><span class="n">Send schedule to group</span><span class="status outline"><i data-i="alert" class="sm"></i>Overdue</span></div>
+    </div>
+  </section>
+
+  <section class="panel c4" style="gap:10px">
+    <span class="label">Toast, banner and notifications</span>
+    <div class="toast"><i data-i="check-circle"></i>Message sent<u>Undo</u></div>
+    <div class="banner"><i data-i="wifi-off"></i><div><b>You're offline</b><span>Changes are saved on this device.</span></div></div>
+    <div class="stack" style="gap:10px;margin-top:2px">
+      <div class="notif"><span class="u"></span><div><div class="strong small">Ravi accepted your invite <span class="status" style="height:20px;line-height:20px;font-size:11px;margin-left:4px">New</span></div><div class="tiny">Lisbon trip · 2 min ago</div></div></div>
+      <div class="notif"><span class="u read"></span><div><div class="small secondary">Sofia added 3 photos</div><div class="tiny">Yesterday</div></div></div>
+      <span class="minibtn line" style="align-self:flex-start;margin-top:2px">Mark all as read</span>
+    </div>
+  </section>
+</main>
+<script src="showcase.js"></script>
+</body></html>

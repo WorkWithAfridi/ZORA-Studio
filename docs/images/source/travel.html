@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZORA · Travel and booking</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.grid { grid-template-rows: 1.05fr 1fr; }
+.c3 { grid-column: span 3; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c4 { grid-column: span 4; }
+.tiny { font: 400 12px/16px Inter; color: var(--text-muted); }
+.ticket .top2 { padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 14px; }
+.ticket .bot2 { padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
+.ticket .top2 { flex: 1; justify-content: space-between; }
+.route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+.route .line { position: relative; height: 2px; background: repeating-linear-gradient(90deg, var(--border-strong) 0 6px, transparent 6px 12px); }
+.route .line .round { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 36px; height: 36px; background: var(--surface-subtle); }
+.kv4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kv4 .k { font: 400 12px/16px Inter; color: var(--text-muted); } .kv4 .v { font: 700 16px/22px Inter; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; }
+.plan ul { padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.field .input { height: 44px; }
+.flex1 { flex: 1; }
+</style></head>
+<body>
+<header class="top">
+  <div class="mark">Z</div><span class="brand">ZORA</span><span class="sep"></span><h1>Travel and booking</h1>
+  <div class="meta"><span class="tag" data-theme-name></span><span class="tag">Ticket · fares · forms · checkout · illustrative data</span></div>
+</header>
+<main class="grid">
+
+  <section class="ticket c7" aria-label="Boarding pass">
+    <div class="top2">
+      <div class="between"><span class="label">Boarding pass</span><span class="status"><i data-i="clock" class="sm"></i>Boarding 09:40</span></div>
+      <div class="route">
+        <div><div class="code">LIS</div><div class="small muted">Lisbon · 10:15</div></div>
+        <div class="line"><span class="round"><i data-i="plane" class="sm"></i></span></div>
+        <div style="text-align:right"><div class="code">AMS</div><div class="small muted">Amsterdam · 13:50</div></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="bot2">
+      <div class="kv4"><div><div class="k">Gate</div><div class="v">B14</div></div><div><div class="k">Seat</div><div class="v">12A</div></div><div><div class="k">Group</div><div class="v">3</div></div><div><div class="k">Flight</div><div class="v">ZR 482</div></div></div>
+      <div class="barcode"></div>
+      <div class="between"><span class="small secondary">Mira Okafor · Standard fare</span><span class="small strong">Add to wallet</span></div>
+    </div>
+  </section>
+
+  <section class="panel c5">
+    <div class="between"><span class="label">Fare selector</span><span class="tiny">Per traveller</span></div>
+    <div class="plans">
+      <div class="plan"><span class="small strong">Light</span><span class="p">€79</span><ul><li><i data-i="check" class="sm"></i>Cabin bag</li><li><i data-i="x" class="sm"></i>No changes</li></ul></div>
+      <div class="plan sel"><div class="between"><span class="small strong">Standard</span><span class="check on" style="width:20px;height:20px"><i data-i="check" class="sm" style="width:14px;height:14px"></i></span></div><span class="p">€119</span><ul><li><i data-i="check" class="sm"></i>Checked bag</li><li><i data-i="check" class="sm"></i>Free seat pick</li></ul></div>
+      <div class="plan"><span class="small strong">Flex</span><span class="p">€159</span><ul><li><i data-i="check" class="sm"></i>Free changes</li><li><i data-i="check" class="sm"></i>Lounge entry</li></ul></div>
+    </div>
+    <div class="banner" style="padding:10px 14px"><i data-i="info" class="sm"></i><div><b>Standard selected</b><span>Includes one 23 kg checked bag.</span></div></div>
+  </section>
+
+  <section class="panel c3">
+    <span class="label">Price breakdown</span>
+    <div class="stack" style="gap:8px">
+      <div class="leader"><span>Fare × 2</span><span>€238.00</span></div>
+      <div class="leader"><span>Taxes and fees</span><span>€41.20</span></div>
+      <div class="leader"><span>Seat selection</span><span>€0.00</span></div>
+      <div class="leader"><span>SPRING10</span><span>−€27.92</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="between"><span class="strong">Total</span><span class="amount sm">€251<small>.28</small></span></div>
+    <div class="row" style="gap:8px;margin-top:auto"><div class="input flex1" style="height:44px;border-radius:999px;padding:0 16px"><span>SPRING10</span></div><span class="minibtn" style="height:44px;line-height:44px">Apply</span></div>
+    <span class="status" style="align-self:flex-start"><i data-i="check" class="sm"></i>Code applied</span>
+  </section>
+
+  <section class="panel c3">
+    <span class="label">Traveller details</span>
+    <label class="field"><span>Full name</span><div class="input focus">Mira Okafor</div></label>
+    <label class="field"><span>Email</span><div class="input invalid">mira@example</div><span class="hint"><i data-i="alert" class="sm"></i>Add a domain, such as .com</span></label>
+    <div class="between"><span class="small strong">Travellers</span><span class="stepper"><span class="b"><i data-i="minus" class="sm"></i></span><span class="n">2</span><span class="b"><i data-i="plus" class="sm"></i></span></span></div>
+    <div class="between" style="margin-top:auto"><div><div class="small strong">Flexible dates</div><div class="tiny">±3 days</div></div><span class="toggle on"></span></div>
+  </section>
+
+  <section class="panel c3">
+    <span class="label">Ratings</span>
+    <div class="row" style="gap:12px;align-items:flex-end"><span class="amount md" style="line-height:1">4.6</span><div><span class="stars"><i data-i="star" class="f"></i><i data-i="star" class="f"></i><i data-i="star" class="f"></i><i data-i="star" class="f"></i><i data-i="star" class="o"></i></span><div class="tiny">1,284 reviews</div></div></div>
+    <div class="stack" style="gap:6px;margin-top:2px">
+      <div class="dist"><span>5</span><div class="bar" style="height:6px"><i style="width:72%"></i></div><span>72%</span></div>
+      <div class="dist"><span>4</span><div class="bar" style="height:6px"><i style="width:18%"></i></div><span>18%</span></div>
+      <div class="dist"><span>3</span><div class="bar" style="height:6px"><i style="width:6%"></i></div><span>6%</span></div>
+      <div class="dist"><span>2</span><div class="bar" style="height:6px"><i style="width:3%"></i></div><span>3%</span></div>
+      <div class="dist"><span>1</span><div class="bar" style="height:6px"><i style="width:1%"></i></div><span>1%</span></div>
+    </div>
+    <div class="between" style="margin-top:auto"><span class="chipx on"><i data-i="check" class="sm"></i>Verified</span><span class="chipx">Most recent</span></div>
+  </section>
+
+  <section class="c3" style="display:flex;flex-direction:column;justify-content:flex-end">
+    <div class="sheet" style="flex:1">
+      <div class="handle"></div>
+      <div class="title">Confirm booking</div>
+      <div class="small secondary">LIS → AMS · Wed 5 Mar · 2 travellers</div>
+      <div class="between" style="margin-top:4px"><span class="small muted">Total today</span><span class="amount sm">€251<small>.28</small></span></div>
+      <div class="status" style="align-self:flex-start"><i data-i="info" class="sm"></i>Free cancellation for 24 h</div>
+      <span class="pill fill" style="flex:none;margin-top:auto"><i data-i="lock" class="sm"></i>Pay securely</span>
+      <span class="pill line" style="flex:none">Back to fares</span>
+    </div>
+  </section>
+</main>
+<script src="showcase.js"></script>
+</body></html>

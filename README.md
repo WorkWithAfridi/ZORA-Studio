@@ -6,9 +6,21 @@ ZORA is a black-and-white design system and an agent skill for building, moderni
 
 ![ZORA foundations board in the dark theme: type scale, semantic gray palette with hex values, controls, spacing and radius, line icons, and status messages with glyphs](docs/images/zora-foundations-dark.png)
 
-Every board pairs ZORA's tokens with real interface patterns: aligned cards, layered surfaces, one primary action per group, and meaning carried by words and glyphs instead of colour. Explore the [media, portfolio, finance, commerce, and soft component boards](gallery/README.md) or inspect [components and states](gallery/components.md).
+Every board pairs ZORA's tokens with real interface patterns: aligned cards, layered surfaces, one primary action per group, and meaning carried by words and glyphs instead of colour. Explore the [media, portfolio, finance, commerce, and soft component boards for everyday, messaging, and travel apps](gallery/README.md) or inspect [components and states](gallery/components.md).
 
 The boards are rendered from HTML that uses the canonical theme values, in [light and dark](gallery/README.md#light-and-dark). They show the visual system; they are not screenshots of shipped apps. The [canonical tokens](tokens/tokens.json) and [component contracts](references/components.md) define the implementation.
+
+## Component showcases
+
+ZORA's soft modular style applies to many kinds of products. Each board shows individual components, not full screens, in both themes. See [every board](gallery/README.md) and [component notes](gallery/components.md#soft-components-across-apps).
+
+![ZORA soft modular components in the dark theme: an inverse hero panel, gauge, pills and status pills, tiles, transaction rows, a progress tracker, a search pill, floating docks, and icon buttons](docs/images/zora-soft-dark.png)
+
+![Everyday app components in the dark theme: a menu item with a stepper, filter chips with a cart bar, an activity ring with streak days, a workout list, a music player, and climate and device controls](docs/images/zora-daily-dark.png)
+
+![Messaging and planning components in the dark theme: a conversation, a week strip with events, a task list, a toast, a banner, and notification rows](docs/images/zora-connect-dark.png)
+
+![Travel and booking components in the dark theme: a boarding pass, a fare selector, a price breakdown, traveller details, ratings, and a confirmation sheet](docs/images/zora-travel-dark.png)
 
 ## The ZORA mindset
 

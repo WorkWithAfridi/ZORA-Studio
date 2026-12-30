@@ -1,8 +1,8 @@
 # ZORA in action
 
-Seven boards show ZORA applied to real interface patterns. Each one uses the same structure: a near-black or light-gray canvas, a twelve-column card grid, and Manrope headings over Inter labels and figures. Every gray comes from the canonical theme. Status, selection, and direction are carried by words, glyphs, position, and fill, never by colour.
+Ten boards show ZORA applied to real interface patterns. Each one uses the same structure: a near-black or light-gray canvas, a twelve-column card grid, and Manrope headings over Inter labels and figures. Every gray comes from the canonical theme. Status, selection, and direction are carried by words, glyphs, position, and fill, never by colour.
 
-[Foundations](#foundations) · [Media](#media--aria-and-stillwave) · [Portfolio](#portfolio) · [Finance](#finance--momoney) · [Commerce](#commerce--pixiepicks) · [Components and states](components.md) · [Soft modular components](components.md#soft-modular-components) · [Light and dark](#light-and-dark)
+[Foundations](#foundations) · [Media](#media--aria-and-stillwave) · [Portfolio](#portfolio) · [Finance](#finance--momoney) · [Commerce](#commerce--pixiepicks) · [Components and states](components.md) · [Soft modular components](components.md#soft-modular-components) · [Everyday, messaging, and travel components](components.md#soft-components-across-apps) · [Light and dark](#light-and-dark)
 
 The boards are rendered from HTML, so the text, alignment, and gray values are exact. Product names identify the workflows that inspired each board. The boards do not show the current appearance or implemented behaviour of those apps. All names, figures, products, and artwork are illustrative. Use the [canonical tokens](../tokens/tokens.json), [design system](../references/design-system.md), and [component contracts](../references/components.md) when implementing them.
 
@@ -44,13 +44,13 @@ Products are comparable tiles with name, price, and a short status such as "Only
 
 ![ZORA soft modular components board: an inverse hero panel with an amount and paired actions, a semicircle gauge with a legend, tab and range pills with status pills, quick-action and stat tiles, signed transaction rows, a progress tracker, a search pill, two floating docks, circular icon buttons, an avatar stack, and a hidden amount](../docs/images/zora-soft-dark.png)
 
-Borderless tonal modules, pill controls, circular icon buttons, and a floating dock, shown as individual components. Each one carries its meaning through a glyph, word, sign, or shape. See [soft modular components](components.md#soft-modular-components) for notes on each and [soft modular surfaces](../references/design-system.md#soft-modular-surfaces) for the rules.
+Borderless tonal modules, pill controls, circular icon buttons, and a floating dock, shown as individual components. Each one carries its meaning through a glyph, word, sign, or shape. Three more boards apply it to [everyday apps, messaging and planning, and travel and booking](components.md#soft-components-across-apps). See [soft modular components](components.md#soft-modular-components) for notes on each and [soft modular surfaces](../references/design-system.md#soft-modular-surfaces) for the rules.
 
 ## Light and dark
 
 Every board renders in both themes from the same source. The README and galleries use the dark editions. Light editions:
 
-[Foundations](../docs/images/zora-foundations.png) · [Media](../docs/images/zora-media.png) · [Portfolio](../docs/images/zora-portfolio.png) · [Finance](../docs/images/zora-finance.png) · [Commerce](../docs/images/zora-commerce.png) · [Components](../docs/images/zora-components.png) · [Soft components](../docs/images/zora-soft.png)
+[Foundations](../docs/images/zora-foundations.png) · [Media](../docs/images/zora-media.png) · [Portfolio](../docs/images/zora-portfolio.png) · [Finance](../docs/images/zora-finance.png) · [Commerce](../docs/images/zora-commerce.png) · [Components](../docs/images/zora-components.png) · [Soft components](../docs/images/zora-soft.png) · [Everyday apps](../docs/images/zora-daily.png) · [Messaging and planning](../docs/images/zora-connect.png) · [Travel and booking](../docs/images/zora-travel.png)
 
 ![ZORA foundations board in the light theme](../docs/images/zora-foundations.png)
 
