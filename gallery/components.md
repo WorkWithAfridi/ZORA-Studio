@@ -32,4 +32,20 @@ The empty state explains what will appear and offers one action, Add your first 
 
 The dialog names the collection, states the consequence and that it cannot be undone, and puts Cancel next to Delete collection. A real dialog needs focus management, dismissal, and focus return, with confirmation proportionate to the impact.
 
+## Soft modular components
+
+![ZORA soft modular components board: an inverse hero panel with an amount and paired actions, a semicircle gauge with a legend, tab and range pills with status pills, quick-action and stat tiles, signed transaction rows, a progress tracker, a search pill, two floating docks, circular icon buttons, an avatar stack, and a hidden amount](../docs/images/zora-soft-dark.png)
+
+A [light edition](../docs/images/zora-soft.png) is rendered from the same source. The board follows [soft modular surfaces](../references/design-system.md#soft-modular-surfaces).
+
+**Hero panel and amount.** The inverse panel holds the headline figure, a freshness line, and paired actions: filled for the primary, outlined for the secondary. Minor units are dimmed. The hidden state shows bullets and an eye-off glyph.
+
+**Pills and status.** Tab pills raise the selected option, and range pills fill it. Status pills pair a glyph with a word. Confirm is filled, Overdue is outlined, and Pending has a dashed edge.
+
+**Tiles and rows.** Quick-action tiles use a glyph circle, a title, and one description line. Transaction rows show a direction arrow, a signed amount, and a status word.
+
+**Gauge and tracker.** The gauge keys filled, mid, and hollow segments to labels. The tracker fills completed steps with a check and leaves the pending step hollow.
+
+**Dock and icon buttons.** The labelled dock raises the current item. The expanding dock fills the current item and shows its label while the others stay icon-only with accessible names. Circular icon buttons carry a visible focus ring and a count or label for any notification dot.
+
 Use the [component contracts](../references/components.md) for behaviour and the [QA guide](../references/qa.md) for rendered verification. The board's source is in [docs/images/source](../docs/images/source/).

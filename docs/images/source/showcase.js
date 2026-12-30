@@ -25,6 +25,22 @@
     "wifi-off": '<path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 017 0M5 12.5a10 10 0 015.2-2.8M14.6 9.9A10 10 0 0119 12.5M2 8.8a15 15 0 014.4-2.6M11 5.1a15 15 0 0111 3.7"/><circle cx="12" cy="20" r=".6"/>',
     heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>',
     bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 016 0V8"/>',
+    "arrow-dl": '<path d="M17 7L7 17M7 8.5V17h8.5"/>',
+    "eye-off": '<path d="M3 3l18 18"/><path d="M10.6 6a8.6 8.6 0 011.4-.1c6 0 9.5 6.1 9.5 6.1a16 16 0 01-3 3.7M6.5 7.5A16 16 0 002.5 12s3.5 6.5 9.5 6.5c1.5 0 2.8-.4 4-1M9.9 10a3 3 0 004.1 4.1"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7.5a2 2 0 002 2h2.5"/>',
+    card: '<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>',
+    send: '<path d="M20.5 4L3.5 11l6.5 2.5L12.5 20z"/><path d="M10 13.5L20.5 4"/>',
+    bolt: '<path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/>',
+    pin: '<path d="M12 21s6.5-5.7 6.5-11A6.5 6.5 0 005.5 10C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',
+    box: '<path d="M12 3.5l8 4.2v8.6l-8 4.2-8-4.2V7.7z"/><path d="M4.2 7.9L12 12l7.8-4.1M12 12v8.3"/>',
+    layers: '<path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5"/>',
+    users: '<circle cx="9" cy="8.5" r="3"/><path d="M3 19a6 6 0 0112 0M16 5.8a3 3 0 010 5.4M18 14.3A6 6 0 0121 19"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    filter: '<path d="M5 8h14M8 12h8M11 16h2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>',
+    receipt: '<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12h6"/>',
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+    wallet: '<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><circle cx="16" cy="13.8" r="1" fill="currentColor"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>',
     "arrow-ur": '<path d="M7 17L17 7M8.5 7H17v8.5"/>',
@@ -125,6 +141,22 @@
     add(svg, "text", { x: w - padR / 2, y: Y(d.c) + 4, fill: "var(--on-primary)", "font-size": 11, "font-weight": 600, "font-family": "Inter", "text-anchor": "middle" }).textContent = d.c.toFixed(2);
     const out = document.querySelector("[data-ohlc]");
     if (out) out.innerHTML = `<span>O <b>${d.o.toFixed(2)}</b></span><span>H <b>${d.hi.toFixed(2)}</b></span><span>L <b>${d.lo.toFixed(2)}</b></span><span>C <b>${d.c.toFixed(2)}</b></span><span>V <b>1.24M</b></span>`;
+  });
+
+
+  // Semicircle gauge: <svg data-gauge="39,39,39" viewBox="0 0 280 150"> segments as shares of the total
+  document.querySelectorAll("svg[data-gauge]").forEach((svg) => {
+    const [, , w, h] = svg.getAttribute("viewBox").split(" ").map(Number);
+    const parts = svg.dataset.gauge.split(",").map(Number), total = parts.reduce((a, b) => a + b, 0);
+    const fills = ["var(--primary)", "var(--text-muted)", "var(--surface-strong)"];
+    const cx = w / 2, cy = h - 6, R = Math.min(cx, cy) - 4, r = R - 26, gap = 0.035;
+    let a0 = Math.PI;
+    parts.forEach((p, i) => {
+      const span = (p / total) * Math.PI, a1 = a0 + span, s0 = a0 + gap, s1 = a1 - gap;
+      const pt = (rad, a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)].map((n) => n.toFixed(1)).join(" ");
+      add(svg, "path", { d: `M${pt(R, s0)}A${R} ${R} 0 0 1 ${pt(R, s1)}L${pt(r, s1)}A${r} ${r} 0 0 0 ${pt(r, s0)}Z`, fill: fills[i % 3], "stroke-linejoin": "round", stroke: fills[i % 3], "stroke-width": 3 });
+      a0 = a1;
+    });
   });
 
   document.documentElement.dataset.ready = "1";

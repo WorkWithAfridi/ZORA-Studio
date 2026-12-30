@@ -1,6 +1,6 @@
 # Project design system
 
-Baseline: ZORA Design Skill 2.1.0. If installed locally, read `.agents/skills/zora-studio/references/design-system.md` from the project root. Use the [project token source](tokens.json) to generate platform tokens. Document an existing design authority here if the project already has one.
+Baseline: ZORA Design Skill 2.2.0. If installed locally, read `.agents/skills/zora-studio/references/design-system.md` from the project root. Use the [project token source](tokens.json) to generate platform tokens. Document an existing design authority here if the project already has one.
 
 ## Product identity and theme
 
