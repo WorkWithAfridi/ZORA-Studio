@@ -12,6 +12,7 @@ Use black, white, and equal-channel grays for UI, including focus, status, and c
 | Install or seed | [Setup](references/setup.md) |
 | Adopt or replace a theme | [Design system](references/design-system.md), [upgrade workflow](references/workflows.md#upgrade), and relevant [platform mapping](references/platforms.md) |
 | Build or change a screen or component | [Component contracts](references/components.md) and [design workflow](references/workflows.md#design-and-implementation) |
+| Build a consumer home or dashboard screen (hero balance, pills, tiles, floating dock) | [Soft modular surfaces](references/design-system.md#soft-modular-surfaces) and [component contracts](references/components.md) |
 | Review UI or prepare a handoff | [Design QA](references/qa.md) and [handoff](references/workflows.md#handoff) |
 
 1. **Find the authority.** Read project instructions, its actual token source, adapter, shared components, and affected routes or native entry points. For a new project use the [baseline tokens](tokens/tokens.json). Use existing product contracts for behavior and keep adoption scoped to the requested surfaces.

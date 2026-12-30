@@ -1,8 +1,8 @@
 # ZORA Design Skill — Signature Design System
-Version 2.1.0 · 2026-12-26
+Version 2.2.0 · 2026-12-30
 
 ## Identity
-ZORA uses black, white, and grayscale across the UI. ARIA informs the ink-and-paper themes, foreground focus, selected glyphs, and separation of artwork from controls. MoMoney informs the modular layout, inverse primary actions, tabular figures, and preservation of trading and chart interactions. For product context, see the [product references](#product-references).
+ZORA uses black, white, and grayscale across the UI. ARIA informs the ink-and-paper themes, foreground focus, selected glyphs, and separation of artwork from controls. MoMoney informs the modular layout, inverse primary actions, tabular figures, and preservation of trading and chart interactions. The soft modular style informs consumer home screens: borderless tonal cards, one inverse hero panel, pill controls, and a floating dock (see [Soft modular surfaces](#soft-modular-surfaces)). For product context, see the [product references](#product-references).
 
 ## Typography
 - **Manrope**: display, headings, prominent balances, key metrics, editorial titles. Use 600–800 for hierarchy; avoid overuse of ultra-bold.
@@ -50,6 +50,41 @@ For finance, keep signed values and tabular figures. Use filled versus hollow or
 Use 4-unit rhythm, 8/12/16/24/32/48/64 as common spacing; web sections 80–120 when space allows. Start with 16–24 mobile insets; responsive grids (4/8/12 columns where useful), max content width ~1280 on broad marketing pages. Establish page hierarchy with natural spacing, structured grids, dividers and negative space. Align comparable data and labels; allow long text and localization. Card radius 16, compact 8–12, modal 24, pills fully round. Use rectangular/smaller-radius panels for dense tables or editorial content. Do not put every element in a card, nest needless containers, or make every control a pill.
 Elevation: flat canvas and surface first, fine separators where needed, subtle shadow only for popovers/overlays. Keep visual focus on content.
 
+## Soft modular surfaces
+
+Use this style for consumer home and dashboard screens such as a wallet, a shared-bills view, or shipment tracking. It stays within the grayscale palette and the existing radius, spacing, and elevation tokens. Dense tables, editorial layouts, and trading screens keep the flatter treatment above.
+
+**Structure.** Stack modules on the canvas with 16-unit insets and 12–16 units between them. Give a module a surface fill and the `sheet` radius (24). Do not add a border; tone separates it. Group related tiles inside a `surfaceSubtle` container, with the tiles on `surface` or `surfaceRaised`, so the grouping reads without lines. Allow one inverse hero panel per screen.
+
+| Pattern | Treatment | Notes |
+| --- | --- | --- |
+| Hero panel | `primary` fill, `onPrimary` text, `hero` radius (32), 20-unit padding. Secondary copy is `onPrimary` at about 72% opacity. | One per screen. It holds the headline amount, a freshness line, and at most one pair of actions. |
+| Hero actions | Two pills of equal width, 48 high (`control.lg`). The primary is filled with `onPrimary`; the secondary is outlined with `onPrimary` at about 50%. | The filled pill is the screen's primary action. Never fill both. A small light pill such as Top up may sit in the panel's corner for a single related action. |
+| Amount | Manrope 700, tabular lining figures, 40–48 on the hero and 22–28 in modules. Minor units (`.00`) drop to half size at about 50% opacity. | Keep the currency symbol and the sign. A hidden amount becomes a row of bullets with an eye-off glyph and the visibility button keeps its label. |
+| Circular icon button | 40 (32 compact, 48 large) circle on `surface` or `surfaceSubtle`; on the hero use `onPrimary` at 24%. | Visibility, notifications, menu, filter. Name each one. A notification dot needs an accessible count or label. |
+| Pill selectors | Tab pills: selected is a `surfaceSubtle` pill with heavier text. Range pills: a track with a `primary` selected pill. | Use for a real grouping such as 1M / 3M / 1Y or Owed to you / You owe. Expose selected state; do not rely on fill alone. |
+| Status pill | 28 high, `soft` fill, glyph and word. Actionable pills use the `primary` fill. Add an outline for an attention state and a dashed edge for a pending state. | Replaces colour-coded badges such as Confirm, Due Fri 27, In transit, Delivered. |
+| Quick-action tile | `surface` tile, `sheet` radius, a 40 circle glyph, a 16/600 title, and a 13 muted description. Two columns on phones. | The whole tile is one target. Keep descriptions to one line and allow wrapping. |
+| Transaction row | 20-radius row on `surface`: a 40 circle with a direction glyph, name and time, a signed amount, and a status word. | Direction is carried by the arrow, the sign, and the word (Received, Debit, Income), never by hue. |
+| Gauge | A semicircle ring in up to three segments, with a centered amount and caption. Filled `primary` is complete, mid-gray `textMuted` is in progress, and `surfaceStrong` is outstanding. | Key each segment in the adjacent tiles with a filled, mid, or hollow marker and a label. Give the gauge an accessible summary. |
+| Progress tracker | A 4-unit line with 28-unit nodes. Completed nodes are filled with a check; the pending node is hollow. Time or "Pending" sits below each label. | The line fills up to the current step. Read the current step as text, not position alone. |
+| Search | A 52-high pill with a leading search glyph and a trailing circular filter button filled with `primary`. | Keep a visible or accessible label. The filter button names what it opens. |
+| Floating dock | A pill on `surfaceRaised` with the overlay shadow, inset 16 from the screen edge and above the safe area. The labelled dock shows an icon and label for every item and raises the current item in `surfaceSubtle`. The expanding dock fills the current item with `primary` and shows its label; other items are icon-only with accessible names. | Use three to five destinations. Content scrolls beneath it, so fade or pad the end of the list. |
+
+**Colour stays out of meaning.** Banking, billing, and shipping apps often use green, red, blue, and amber chips. In ZORA, express the same meanings as follows:
+
+| Meaning | ZORA treatment |
+| --- | --- |
+| Money in or out | Sign (+ or −), direction arrow, and a word such as Received or Debit |
+| Needs action | Filled `primary` pill with a verb, such as Confirm |
+| Upcoming or due | Soft pill with a clock glyph and the date |
+| In progress | Soft pill with an activity glyph (truck) and a partly filled tracker line |
+| Complete | Check glyph, filled node, and the word Delivered or Paid |
+| Attention or overdue | Outlined pill with a triangle glyph and the word Overdue |
+| Pending | Dashed outline with an information glyph and the word Pending |
+
+Contrast applies to the inverse hero as it does elsewhere. Check `onPrimary` text and the reduced-opacity secondary copy against `primary`, and measure the outlined pill's edge as a meaningful boundary.
+
 ## Density
 
 - **Comfortable** is the default for touch. Aim for 48-unit hit areas and allow additional height for scaling and localization.
@@ -60,7 +95,8 @@ Elevation: flat canvas and surface first, fine separators where needed, subtle s
 - Buttons: monochrome primary, quiet/outlined secondary, destructive semantic variant; icon-only buttons have accessible names. Loading state preserves width; disabled reason visible when needed.
 - Fields: label, leading/trailing affordances only where useful, clear error/helper text; focus and invalid states, correct input type. Do not rely on placeholder as label.
 - Cards/metrics: meaningful title, value and context, optional small trend; use tabular numbers. Use flat lists or tables for dense repeating content.
-- Navigation: consistent labels and active state, adaptive bottom navigation/rail/sidebar or top nav based on platform and task; correct back behavior. Avoid hidden critical destinations.
+- Navigation: consistent labels and active state, a floating dock for three to five top-level destinations on phones, adaptive bottom navigation/rail/sidebar or top nav based on platform and task; correct back behavior. Avoid hidden critical destinations.
+- Soft modular components (hero panel, amount display, pills, tiles, transaction rows, gauge, tracker): follow [Soft modular surfaces](#soft-modular-surfaces).
 - Segmented controls, tabs, chips and filters: use only for real grouping or selection. Show focus and selected state.
 - Data viz: readable axes/units/periods, accessible summary, labeled comparison, explicit empty/loading/error; use honest scales and realistic data. Finance-specific candlesticks must remain when required.
 - Modals/sheets, popovers, menus: purposeful hierarchy, dismiss/back semantics, focus return, safe areas.
@@ -80,4 +116,5 @@ Maintain one canonical semantic token source and stack-native adapter; theme pri
 
 - **ARIA:** Use its near-black desktop settings shell, ink/paper switches, and foreground focus as references. Its product light theme retains an Ivory cast and some legacy status roles. ZORA uses equal-channel gray for both themes and every UI status.
 - **WorkWith-Afridi:** Use the portfolio's display hierarchy, paired actions, modular metrics, and project archive to guide editorial interfaces. On smaller widths, keep the introduction and primary actions ahead of supporting modules. Treat colorful project media as content within grayscale navigation and filters.
+- **Home and dashboard patterns:** Wallet, shared-bills, and shipment-tracking home screens inform the soft modular style: an inverse hero panel with paired pill actions, dimmed minor units, tonal tiles, status pills, a semicircle gauge, a step tracker, and a floating dock. The source apps use green, red, blue, and amber chips. ZORA replaces these with the glyph, word, and sign treatments above.
 - **MoMoney:** Use the modular market layout, monochrome primary actions, tabular figures, and OHLCV candlestick behavior. The existing app uses red and green graphic accents. Use the grayscale encodings above when applying ZORA to the same patterns.
